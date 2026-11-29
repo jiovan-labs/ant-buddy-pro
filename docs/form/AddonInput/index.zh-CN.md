@@ -37,8 +37,8 @@ import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 | addonAfter    | 输入框后的内容             | `React.ReactNode \| (() => React.ReactNode \| undefined)` | -                   |
 | cursorBefore  | 输入框前的内容的鼠标指针   | `string`                                                  | `'default'`         |
 | cursorAfter   | 输入框后的内容的鼠标指针   | `string`                                                  | `'default'`         |
-| paddingBefore | 输入框前的内容间距         | `number`                                                  | -                   |
-| paddingAfter  | 输入框后的内容间距         | `number`                                                  | -                   |
+| paddingBefore | 输入框前的内容间距         | `number`                                                  | `11`                |
+| paddingAfter  | 输入框后的内容间距         | `number`                                                  | `11`                |
 | widthBlock    | 是否匹配父节点的宽度       | `boolean`                                                 | `true`              |
 | proField      | 是否使用 ProFormField 控件 | `boolean`                                                 | `true`              |
 

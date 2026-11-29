@@ -16,10 +16,10 @@
 
 
 import React from 'react';
-import { Form, Input, Space, type InputProps, type InputRef } from 'antd';
+import { Form, Input, Space, theme, type InputProps, type InputRef } from 'antd';
 import { ProForm, FormListContext, type ProFormFieldItemProps } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
-import { ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { StringUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
 import { PropUtils } from '@/util/PropUtils';
@@ -69,6 +69,7 @@ export type AddonInputProps = Omit<ProFormFieldItemProps<InputProps, InputRef>, 
      * @description The padding of the addon before
      * @description.zh-CN 输入框前的内容间距
      * @description.zh-TW 輸入框前的內容間距
+     * @default 11
      */
     paddingBefore?: number;
 
@@ -76,6 +77,7 @@ export type AddonInputProps = Omit<ProFormFieldItemProps<InputProps, InputRef>, 
      * @description The padding of the addon after
      * @description.zh-CN 输入框后的内容间距
      * @description.zh-TW 輸入框後的內容間距
+     * @default 11
      */
     paddingAfter?: number;
 
@@ -117,10 +119,17 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const editContext = React.useContext(EditOrReadOnlyContext);
     const clazzPrefix = props?.clazzPrefix ?? 'abp-addon-input';
 
+    // 与 Ant Design 自身的 addon 对齐：Input 的 paddingInline 组件 token 取自 paddingSM - lineWidth（默认 12 - 1 = 11），
+    // 而 Space.Addon 用的是 paddingSM（默认 12），这里按同一公式推算，主题或 antd 升级后仍能保持一致。
+    const { token } = theme.useToken();
+    const addonPadding = token.paddingSM - token.lineWidth;
+
     // Initialize the default props
     const {
         cursorBefore = 'default',
         cursorAfter = 'default',
+        paddingBefore = addonPadding,
+        paddingAfter = addonPadding,
         widthBlock = true,
         proField = true,
     } = props ?? {};
@@ -139,11 +148,11 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const addonAfterDom = resolveAddon(props?.addonAfter ?? fieldAddonNodes?.addonAfter);
     const addonBeforeStyle = {
         cursor: cursorBefore,
-        paddingInline: ObjectUtils.isNil(props?.paddingBefore) ? undefined : props?.paddingBefore,
+        paddingInline: paddingBefore,
     };
     const addonAfterStyle = {
         cursor: cursorAfter,
-        paddingInline: ObjectUtils.isNil(props?.paddingAfter) ? undefined : props?.paddingAfter,
+        paddingInline: paddingAfter,
     };
 
     const simpleName = props?.name ?? props?.fieldProps?.name;

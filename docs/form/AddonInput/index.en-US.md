@@ -37,8 +37,8 @@ import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 | addonAfter     | The content after the input field              | `React.ReactNode \| (() => React.ReactNode \| undefined)`                 | -                    |
 | cursorBefore   | The cursor before the input field              | `string`                                                                  | `'default'`          |
 | cursorAfter    | The cursor after the input field               | `string`                                                                  | `'default'`          |
-| paddingBefore  | The padding of the addon before                | `number`                                                                  | -                    |
-| paddingAfter   | The padding of the addon after                 | `number`                                                                  | -                    |
+| paddingBefore  | The padding of the addon before                | `number`                                                                  | `11`                 |
+| paddingAfter   | The padding of the addon after                 | `number`                                                                  | `11`                 |
 | widthBlock     | Whether to match the width of parent element   | `boolean`                                                                 | `true`               |
 | proField       | Whether to use ProFormField instead of Antd    | `boolean`                                                                 | `true`               |
 

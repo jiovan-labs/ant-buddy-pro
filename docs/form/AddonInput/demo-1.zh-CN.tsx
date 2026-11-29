@@ -17,7 +17,7 @@
 
 import React from 'react';
 import { Divider, Button, Space } from 'antd';
-import { LinkOutlined, SearchOutlined } from '@ant-design/icons';
+import { LinkOutlined, SearchOutlined, PlusOutlined } from '@ant-design/icons';
 import { ProForm, ProFormSwitch } from '@ant-design/pro-components';
 import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 
@@ -87,6 +87,7 @@ export default () => {
                         name='search'
                         label='搜索'
                         placeholder='请输入搜索内容'
+                        addonBefore={<PlusOutlined />}
                         addonAfter={(
                             <Button
                                 type='primary'
