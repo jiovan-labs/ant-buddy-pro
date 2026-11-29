@@ -30,16 +30,16 @@ import { ExactInput } from '@jiovan-labs/ant-buddy-pro';
 
 ## 组件属性
 
-| 属性         | 说明                             | 类型                           | 默认值              |
-|--------------|----------------------------------|--------------------------------|---------------------|
-| clazzPrefix  | 组件的 CSS 类名前缀              | `string`                       | `'abp-exact-input'` |
-| addonPos     | 文本框的附属节点位置             | `'before' \| 'after' \| false` | `'after'`           |
-| compactAddon | 文本框的附属节点是否使用紧凑模式 | `boolean`                      | `true`              |
-| checkable    | 是否显示复选框                   | `boolean`                      | `true`              |
-| checkProps   | 复选框的属性                     | `AddonCheckProps`              | -                   |
-| tooltipCtrl  | 是否使用 Tooltip                 | `boolean`                      | -                   |
-| tooltipProps | Tooltip 属性                     | `Omit<TooltipProps, 'title'>`  | -                   |
-| locale       | 组件的语言, e.g. 'zh_CN'         | `string`                       | -                   |
-| localeProps  | 多语言属性                       | `IntlLocaleProps`              | -                   |
+| 属性          | 说明                                           | 类型                                                      | 默认值              |
+|---------------|------------------------------------------------|-----------------------------------------------------------|---------------------|
+| clazzPrefix   | 组件的 CSS 类名前缀                            | `string`                                                  | `'abp-exact-input'` |
+| addonPos      | 文本框的附属节点位置                           | `'before' \| 'after' \| false`                            | `'after'`           |
+| checkable     | 是否显示复选框                                 | `boolean`                                                 | `true`              |
+| checkProps    | 复选框的属性                                   | `AddonCheckProps`                                         | -                   |
+| tooltipCtrl   | 是否使用 Tooltip                               | `boolean`                                                 | -                   |
+| tooltipProps  | Tooltip 属性                                   | `Omit<TooltipProps, 'title'>`                             | -                   |
+| locale        | 组件的语言, e.g. 'zh_CN'                       | `string`                                                  | -                   |
+| localeProps   | 多语言属性                                     | `IntlLocaleProps`                                         | -                   |
 
 > 注意: 其他属性继承自 AddonInput 组件。
+> 当 `addonBefore`/`addonAfter` 与复选框位于同一侧时，二者合并到同一个附属节点：复选框始终紧贴输入框，`addonBefore` 位于复选框左侧、`addonAfter` 位于复选框右侧；`paddingBefore`/`paddingAfter` 作用于合并后的整个节点；未指定时沿用 `AddonInput` 的默认内边距。

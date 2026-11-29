@@ -102,7 +102,7 @@ export type AddonInputProps = Omit<ProFormFieldItemProps<InputProps, InputRef>, 
  * antd 的 InputProps 把 addonBefore/addonAfter 标记为废弃（deprecated），直接读写会报 TS6385 提示。
  * 本组件仍需兼容写在 fieldProps 里的旧写法，故用这个本地类型读取，避开废弃符号。
  */
-type FieldAddonNodes = {
+export type FieldAddonNodes = {
     addonBefore?: React.ReactNode | (() => React.ReactNode | undefined);
     addonAfter?: React.ReactNode | (() => React.ReactNode | undefined);
 };

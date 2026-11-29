@@ -16,12 +16,12 @@
 
 
 import React from 'react';
-import { Checkbox, Form, type CheckboxProps, type TooltipProps } from 'antd';
+import { Checkbox, Form, theme, type CheckboxProps, type TooltipProps } from 'antd';
 import { useIntl } from '@ant-design/pro-components';
 import { omit } from '@rc-component/util';
 import { type WithFalse, type BeforeAfterType } from '@/type/declaration';
 import { TooltipRender } from '@/render/TooltipRender';
-import { AddonInput, type AddonInputProps } from '@/form/AddonInput';
+import { AddonInput, type AddonInputProps, type FieldAddonNodes } from '@/form/AddonInput';
 import { intlLocales } from './locales';
 
 
@@ -53,7 +53,7 @@ export type IntlLocaleProps = {
 };
 
 
-export type ExactInputProps = Omit<AddonInputProps, 'clazzPrefix' | 'addonBefore' | 'addonAfter' | 'cursorBefore' | 'cursorAfter' | 'paddingBefore' | 'paddingAfter'> & {
+export type ExactInputProps = Omit<AddonInputProps, 'clazzPrefix'> & {
     /**
      * @description The CSS class prefix of the component
      * @description.zh-CN 组件的 CSS 类名前缀
@@ -69,14 +69,6 @@ export type ExactInputProps = Omit<AddonInputProps, 'clazzPrefix' | 'addonBefore
      * @default 'after'
      */
     addonPos?: WithFalse<BeforeAfterType>;
-
-    /**
-     * @description Whether to use compact mode for the addon
-     * @description.zh-CN 文本框的附属节点是否使用紧凑模式
-     * @description.zh-TW 文本框的附属節點是否使用緊凑模式
-     * @default true
-     */
-    compactAddon?: boolean;
 
     /**
      * @description Whether to show the checkbox or not
@@ -132,11 +124,11 @@ export const ExactInput: React.FC<ExactInputProps> = (props?: ExactInputProps) =
     const form = Form.useFormInstance();
     const clazzPrefix = props?.clazzPrefix ?? 'abp-exact-input';
     const intlType = useIntl();
+    const { token } = theme.useToken();
 
     // Initialize the default props
     const {
         addonPos = 'after',
-        compactAddon = true,
         checkable = true,
         checkProps = {
             nameSuffix: 'Exact',
@@ -188,17 +180,39 @@ export const ExactInput: React.FC<ExactInputProps> = (props?: ExactInputProps) =
         }, innerDom);
     };
 
-    const beforeDom = buildAddonDom(true);
-    const afterDom = buildAddonDom(false);
-    const restProps = !props ? {} : omit(props, ['clazzPrefix', 'addonPos', 'compactAddon', 'checkable', 'checkProps', 'tooltipCtrl', 'tooltipProps', 'locale', 'localeProps']);
+    // 调用者的 addon 既可写在顶层属性，也可写在 fieldProps 里（与 AddonInput 的取值优先级一致），且支持函数形态
+    const fieldAddonNodes: FieldAddonNodes | undefined = props?.fieldProps;
+    const resolveAddon = (node?: FieldAddonNodes['addonBefore']): React.ReactNode => (typeof node === 'function') ? node() : node;
+    const callerBeforeDom = resolveAddon(props?.addonBefore ?? fieldAddonNodes?.addonBefore);
+    const callerAfterDom = resolveAddon(props?.addonAfter ?? fieldAddonNodes?.addonAfter);
+
+    /**
+     * 复选框与调用者的 addon 落在同一侧时合并为同一个附属节点：复选框紧贴输入框，调用者的内容位于外侧。
+     */
+    const composeAddonDom = (position: BeforeAfterType, callerDom: React.ReactNode): React.ReactNode => {
+        const checkboxDom = buildAddonDom(position === 'before');
+        if (!checkboxDom) {
+            return callerDom;
+        }
+        if (!callerDom) {
+            return checkboxDom;
+        }
+        return (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: token.paddingXXS }}>
+                {position === 'before' ? (<>{callerDom}{checkboxDom}</>) : (<>{checkboxDom}{callerDom}</>)}
+            </span>
+        );
+    };
+
+    const beforeDom = composeAddonDom('before', callerBeforeDom);
+    const afterDom = composeAddonDom('after', callerAfterDom);
+    const restProps = !props ? {} : omit(props, ['clazzPrefix', 'addonPos', 'checkable', 'checkProps', 'tooltipCtrl', 'tooltipProps', 'locale', 'localeProps', 'addonBefore', 'addonAfter']);
     return (
         <div className={clazzPrefix}>
             <AddonInput
+                {...restProps}
                 addonBefore={beforeDom}
                 addonAfter={afterDom}
-                paddingBefore={compactAddon ? 8 : undefined}
-                paddingAfter={compactAddon ? 8 : undefined}
-                {...restProps}
             />
         </div>
     );
