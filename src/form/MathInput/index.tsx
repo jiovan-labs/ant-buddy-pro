@@ -19,7 +19,7 @@ import React from 'react';
 import { Form, type InputProps } from 'antd';
 import { ProForm, FormListContext, type ProFormFieldItemProps, useIntl } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
-import { NanoidUtils, ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { NanoidUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
 import 'mathlive';
@@ -314,7 +314,7 @@ export const MathInput: React.FC<MathInputProps> = (props?: MathInputProps) => {
                 } catch {
                 }
                 if (!result) {
-                    return Promise.reject(ObjectUtils.firstNotNil(props?.localeProps?.invalidFormula, intlLocales.get([languageTag, 'invalidFormula']), intlLocales.get(['en_US', 'invalidFormula'])));
+                    return Promise.reject(props?.localeProps?.invalidFormula ?? intlLocales.get([languageTag, 'invalidFormula']) ?? intlLocales.get(['en_US', 'invalidFormula']));
                 }
             }
         }

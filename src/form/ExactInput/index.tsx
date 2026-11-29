@@ -19,7 +19,6 @@ import React from 'react';
 import { Checkbox, Form, type CheckboxProps, type TooltipProps } from 'antd';
 import { useIntl } from '@ant-design/pro-components';
 import { omit } from '@rc-component/util';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import { type WithFalse, type BeforeAfterType } from '@/type/declaration';
 import { TooltipRender } from '@/render/TooltipRender';
 import { AddonInput, type AddonInputProps } from '@/form/AddonInput';
@@ -163,7 +162,7 @@ export const ExactInput: React.FC<ExactInputProps> = (props?: ExactInputProps) =
         }
         const checkboxName = generateCheckName();
         const omitCheckProps = !checkProps ? {} : omit(checkProps, ['namePrefix', 'nameSuffix', 'name', 'title', 'value', 'checked', 'onChange']);
-        const tooltipTitle: string = ObjectUtils.firstNotNil(props?.localeProps?.exactMatch, intlLocales.get([locale, 'exactMatch']), intlLocales.get(['en_US', 'exactMatch']));
+        const tooltipTitle: string | undefined = (props?.localeProps?.exactMatch as string | undefined) ?? intlLocales.get([locale, 'exactMatch']) ?? intlLocales.get(['en_US', 'exactMatch']);
         const innerDom = (
             <Checkbox
                 title={props?.tooltipCtrl ? undefined : tooltipTitle}

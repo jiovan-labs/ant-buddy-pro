@@ -20,7 +20,6 @@ import { Empty, type TooltipProps } from 'antd';
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { useIntl } from '@ant-design/pro-components';
 import CssMotion, { type MotionEndEventHandler, type MotionEventHandler } from '@rc-component/motion';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import classnames from 'classnames';
 import { type WithFalse, type BeforeAfterType } from '@/type/declaration';
 import { TooltipRender } from '@/render/TooltipRender';
@@ -294,8 +293,8 @@ export const FoldSection: React.FC<FoldSectionProps> = (props?: FoldSectionProps
         if ((!headerCollapse && !headerExpand) || !headerCollapsePos) {
             return undefined;
         }
-        const collapse = ObjectUtils.firstNotNil(props?.localeProps?.collapse, intlLocales.get([locale, 'collapse']), intlLocales.get(['en_US', 'collapse']));
-        const expend = ObjectUtils.firstNotNil(props?.localeProps?.expend, intlLocales.get([locale, 'expend']), intlLocales.get(['en_US', 'expend']));
+        const collapse = props?.localeProps?.collapse ?? intlLocales.get([locale, 'collapse']) ?? intlLocales.get(['en_US', 'collapse']);
+        const expend = props?.localeProps?.expend ?? intlLocales.get([locale, 'expend']) ?? intlLocales.get(['en_US', 'expend']);
         const innerDom = (
             <span
                 className={classnames(`${clazzPrefix}-header-collapse`, `${clazzPrefix}-header-collapse-${headerCollapsePos}`)}

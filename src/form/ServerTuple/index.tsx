@@ -21,7 +21,6 @@ import { FormContext } from 'antd/es/form/context';
 import { ProFormDigit, type ProFormDigitProps, useIntl } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
 import { omit } from '@rc-component/util';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import classnames from 'classnames';
 import { MaskInput, type MaskInputProps } from '@/form/MaskInput';
 import { intlLocales } from './locales';
@@ -158,7 +157,7 @@ export const ServerTuple: React.FC<ServerTupleProps> = (props?: ServerTupleProps
             <MaskInput
                 name={hostProps.name || hostProps.fieldProps?.name || ((hostProps.namePrefix ?? '') + (props?.name ?? '') + (hostProps.nameSuffix ?? 'Host'))}
                 label={props?.label}
-                placeholder={ObjectUtils.firstNotNil(hostProps.placeholder, intlLocales.get([locale, 'serverHost']), intlLocales.get(['en_US', 'serverHost']))}
+                placeholder={hostProps.placeholder ?? intlLocales.get([locale, 'serverHost']) ?? intlLocales.get(['en_US', 'serverHost'])}
                 fieldProps={{
                     ...omitFieldProps,
                 }}
@@ -176,7 +175,7 @@ export const ServerTuple: React.FC<ServerTupleProps> = (props?: ServerTupleProps
             const restProps = omit(omitFieldProps, ['onChange']);
             return (
                 <InputNumber
-                    placeholder={ObjectUtils.firstNotNil(portProps.placeholder, intlLocales.get([locale, 'serverPort']), intlLocales.get(['en_US', 'serverPort']))}
+                    placeholder={(portProps.placeholder as string | undefined) ?? intlLocales.get([locale, 'serverPort']) ?? intlLocales.get(['en_US', 'serverPort'])}
                     min={portProps.fieldProps?.min ?? 1}
                     max={portProps.fieldProps?.max ?? 65535}
                     maxLength={portProps.fieldProps?.maxLength ?? 5}
@@ -195,7 +194,7 @@ export const ServerTuple: React.FC<ServerTupleProps> = (props?: ServerTupleProps
             <ProFormDigit
                 name={numberName}
                 label={portProps.label ?? (formContext?.layout === 'vertical' ? ' ' : '')}
-                placeholder={ObjectUtils.firstNotNil(portProps.placeholder, intlLocales.get([locale, 'serverPort']), intlLocales.get(['en_US', 'serverPort']))}
+                placeholder={(portProps.placeholder as string | undefined) ?? intlLocales.get([locale, 'serverPort']) ?? intlLocales.get(['en_US', 'serverPort'])}
                 fieldProps={{
                     min: portProps.fieldProps?.min ?? 1,
                     max: portProps.fieldProps?.min ?? 65535,

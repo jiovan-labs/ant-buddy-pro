@@ -19,7 +19,6 @@ import React from 'react';
 import { type TooltipProps } from 'antd';
 import { FullscreenOutlined, FullscreenExitOutlined } from '@ant-design/icons';
 import { useIntl } from '@ant-design/pro-components';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import { useFullscreen } from 'ahooks';
 import classnames from 'classnames';
 import { TooltipRender } from '@/render/TooltipRender';
@@ -159,8 +158,8 @@ export const Fullscreen: React.ForwardRefExoticComponent<FullscreenProps & React
     }, [fullscreen]);
 
     const buildIconDom = () => {
-        const enterFullscreen = ObjectUtils.firstNotNil(props?.localeProps?.enterFullscreen, intlLocales.get([locale, 'enterFullscreen']), intlLocales.get(['en_US', 'enterFullscreen']));
-        const exitFullscreen = ObjectUtils.firstNotNil(props?.localeProps?.exitFullscreen, intlLocales.get([locale, 'exitFullscreen']), intlLocales.get(['en_US', 'exitFullscreen']));
+        const enterFullscreen = props?.localeProps?.enterFullscreen ?? intlLocales.get([locale, 'enterFullscreen']) ?? intlLocales.get(['en_US', 'enterFullscreen']);
+        const exitFullscreen = props?.localeProps?.exitFullscreen ?? intlLocales.get([locale, 'exitFullscreen']) ?? intlLocales.get(['en_US', 'exitFullscreen']);
         const innerDom = React.createElement(fullscreen ? FullscreenExitOutlined : FullscreenOutlined, {
             onClick: toggleFullscreen,
         });

@@ -323,7 +323,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                     >
                         <Space orientation='vertical'>
                             <Radio value={EntryChoiceType.EVERY_HOUR}>
-                                {ObjectUtils.firstNotNil(props?.localeProps?.everyHour, intlLocales.get([locale, 'everyHour']), intlLocales.get(['en_US', 'everyHour']))}
+                                {props?.localeProps?.everyHour ?? intlLocales.get([locale, 'everyHour']) ?? intlLocales.get(['en_US', 'everyHour'])}
                             </Radio>
                             <Radio
                                 value={EntryChoiceType.EVERY_INTERVAL}
@@ -332,7 +332,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalPrefix, intlLocales.get([locale, 'everyIntervalPrefix']), intlLocales.get(['en_US', 'everyIntervalPrefix']))}
+                                    {props?.localeProps?.everyIntervalPrefix ?? intlLocales.get([locale, 'everyIntervalPrefix']) ?? intlLocales.get(['en_US', 'everyIntervalPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -351,13 +351,13 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalSuffix, intlLocales.get([locale, 'everyIntervalSuffix']), intlLocales.get(['en_US', 'everyIntervalSuffix']))}
+                                    {props?.localeProps?.everyIntervalSuffix ?? intlLocales.get([locale, 'everyIntervalSuffix']) ?? intlLocales.get(['en_US', 'everyIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             {entryChoice === EntryChoiceType.CUSTOM && (
                                 <Radio value={EntryChoiceType.CUSTOM}>
                                     <Space>
-                                        {ObjectUtils.firstNotNil(props?.localeProps?.customExpression, intlLocales.get([locale, 'customExpression']), intlLocales.get(['en_US', 'customExpression']))}
+                                        {props?.localeProps?.customExpression ?? intlLocales.get([locale, 'customExpression']) ?? intlLocales.get(['en_US', 'customExpression'])}
                                         <code>{props?.value}</code>
                                     </Space>
                                 </Radio>
@@ -369,7 +369,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToPrefix, intlLocales.get([locale, 'fromToPrefix']), intlLocales.get(['en_US', 'fromToPrefix']))}
+                                    {props?.localeProps?.fromToPrefix ?? intlLocales.get([locale, 'fromToPrefix']) ?? intlLocales.get(['en_US', 'fromToPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -388,7 +388,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToMiddle, intlLocales.get([locale, 'fromToMiddle']), intlLocales.get(['en_US', 'fromToMiddle']))}
+                                    {props?.localeProps?.fromToMiddle ?? intlLocales.get([locale, 'fromToMiddle']) ?? intlLocales.get(['en_US', 'fromToMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -407,7 +407,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToSuffix, intlLocales.get([locale, 'fromToSuffix']), intlLocales.get(['en_US', 'fromToSuffix']))}
+                                    {props?.localeProps?.fromToSuffix ?? intlLocales.get([locale, 'fromToSuffix']) ?? intlLocales.get(['en_US', 'fromToSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -417,7 +417,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalPrefix, intlLocales.get([locale, 'fromIntervalPrefix']), intlLocales.get(['en_US', 'fromIntervalPrefix']))}
+                                    {props?.localeProps?.fromIntervalPrefix ?? intlLocales.get([locale, 'fromIntervalPrefix']) ?? intlLocales.get(['en_US', 'fromIntervalPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -436,7 +436,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalMiddle, intlLocales.get([locale, 'fromIntervalMiddle']), intlLocales.get(['en_US', 'fromIntervalMiddle']))}
+                                    {props?.localeProps?.fromIntervalMiddle ?? intlLocales.get([locale, 'fromIntervalMiddle']) ?? intlLocales.get(['en_US', 'fromIntervalMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -455,7 +455,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalSuffix, intlLocales.get([locale, 'fromIntervalSuffix']), intlLocales.get(['en_US', 'fromIntervalSuffix']))}
+                                    {props?.localeProps?.fromIntervalSuffix ?? intlLocales.get([locale, 'fromIntervalSuffix']) ?? intlLocales.get(['en_US', 'fromIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -465,7 +465,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToPrefix, intlLocales.get([locale, 'fromToPrefix']), intlLocales.get(['en_US', 'fromToPrefix']))}
+                                    {props?.localeProps?.fromToPrefix ?? intlLocales.get([locale, 'fromToPrefix']) ?? intlLocales.get(['en_US', 'fromToPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -484,7 +484,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToMiddle, intlLocales.get([locale, 'fromToMiddle']), intlLocales.get(['en_US', 'fromToMiddle']))}
+                                    {props?.localeProps?.fromToMiddle ?? intlLocales.get([locale, 'fromToMiddle']) ?? intlLocales.get(['en_US', 'fromToMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -503,7 +503,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToIntervalMiddle, intlLocales.get([locale, 'fromToIntervalMiddle']), intlLocales.get(['en_US', 'fromToIntervalMiddle']))}
+                                    {props?.localeProps?.fromToIntervalMiddle ?? intlLocales.get([locale, 'fromToIntervalMiddle']) ?? intlLocales.get(['en_US', 'fromToIntervalMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -522,7 +522,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalSuffix, intlLocales.get([locale, 'everyIntervalSuffix']), intlLocales.get(['en_US', 'everyIntervalSuffix']))}
+                                    {props?.localeProps?.everyIntervalSuffix ?? intlLocales.get([locale, 'everyIntervalSuffix']) ?? intlLocales.get(['en_US', 'everyIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -532,7 +532,7 @@ export const HourPanel: React.ForwardRefExoticComponent<HourPanelProps & React.R
                                 }}
                             >
                                 <Space orientation='vertical'>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.specificHour, intlLocales.get([locale, 'specificHour']), intlLocales.get(['en_US', 'specificHour']))}
+                                    {props?.localeProps?.specificHour ?? intlLocales.get([locale, 'specificHour']) ?? intlLocales.get(['en_US', 'specificHour'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (

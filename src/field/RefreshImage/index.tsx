@@ -18,7 +18,7 @@
 import React from 'react';
 import { Image, type ImageProps } from 'antd';
 import { useIntl } from '@ant-design/pro-components';
-import { ImageUtils, NanoidUtils, ObjectUtils } from '@jiovan-labs/ts-lang-utils';
+import { ImageUtils, NanoidUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
 import { intlLocales } from './locales';
@@ -163,7 +163,7 @@ export const RefreshImage: React.ForwardRefExoticComponent<RefreshImageProps & R
                 preview={false}
                 src={imageSrc}
                 fallback={imageFallback}
-                title={ObjectUtils.firstNotNil(props?.title, props?.localeProps?.clickToRefresh, intlLocales.get([locale, 'clickToRefresh']), intlLocales.get(['en_US', 'clickToRefresh']))}
+                title={props?.title ?? props?.localeProps?.clickToRefresh ?? intlLocales.get([locale, 'clickToRefresh']) ?? intlLocales.get(['en_US', 'clickToRefresh'])}
                 onClick={(event: any) => {
                     props?.onClick?.(event);
                     const previousSrc = imageSrc;

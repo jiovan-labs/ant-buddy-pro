@@ -22,7 +22,6 @@ import { VerticalAlignTopOutlined, VerticalAlignBottomOutlined, ArrowUpOutlined,
 import { ProFormList, type ProFormListProps } from '@ant-design/pro-components';
 import { useIntl } from '@ant-design/pro-components';
 import { omit } from '@rc-component/util';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import classnames from 'classnames';
 import { intlLocales } from './locales';
 import { useFieldStyle } from './styles';
@@ -138,7 +137,7 @@ export const SortableList: React.FC<SortableListProps<any>> = (props?: SortableL
             <Space key='top-bottom' style={!allowUpDown ? undefined : { marginRight: 8 }}>
                 <Tooltip
                     key='top'
-                    title={ObjectUtils.firstNotNil(props?.localeProps?.moveToTop, intlLocales.get([locale, 'moveToTop']), intlLocales.get(['en_US', 'moveToTop']))}
+                    title={props?.localeProps?.moveToTop ?? intlLocales.get([locale, 'moveToTop']) ?? intlLocales.get(['en_US', 'moveToTop'])}
                 >
                     <VerticalAlignTopOutlined
                         className={classnames(`${clazzPrefix}-action`, `${clazzPrefix}-action-top`, (field.name > 0) ? undefined : `${clazzPrefix}-action-disabled`)}
@@ -151,7 +150,7 @@ export const SortableList: React.FC<SortableListProps<any>> = (props?: SortableL
                 </Tooltip>
                 <Tooltip
                     key='bottom'
-                    title={ObjectUtils.firstNotNil(props?.localeProps?.moveToBottom, intlLocales.get([locale, 'moveToBottom']), intlLocales.get(['en_US', 'moveToBottom']))}
+                    title={props?.localeProps?.moveToBottom ?? intlLocales.get([locale, 'moveToBottom']) ?? intlLocales.get(['en_US', 'moveToBottom'])}
                 >
                     <VerticalAlignBottomOutlined
                         className={classnames(`${clazzPrefix}-action`, `${clazzPrefix}-action-bottom`, (field.name < count - 1) ? undefined : `${clazzPrefix}-action-disabled`)}
@@ -168,7 +167,7 @@ export const SortableList: React.FC<SortableListProps<any>> = (props?: SortableL
             <Space key='up-down'>
                 <Tooltip
                     key='up'
-                    title={ObjectUtils.firstNotNil(props?.localeProps?.moveUp, intlLocales.get([locale, 'moveUp']), intlLocales.get(['en_US', 'moveUp']))}
+                    title={props?.localeProps?.moveUp ?? intlLocales.get([locale, 'moveUp']) ?? intlLocales.get(['en_US', 'moveUp'])}
                 >
                     <ArrowUpOutlined
                         className={classnames(`${clazzPrefix}-action`, `${clazzPrefix}-action-up`, (field.name > 0) ? undefined : `${clazzPrefix}-action-disabled`)}
@@ -181,7 +180,7 @@ export const SortableList: React.FC<SortableListProps<any>> = (props?: SortableL
                 </Tooltip>
                 <Tooltip
                     key='down'
-                    title={ObjectUtils.firstNotNil(props?.localeProps?.moveDown, intlLocales.get([locale, 'moveDown']), intlLocales.get(['en_US', 'moveDown']))}
+                    title={props?.localeProps?.moveDown ?? intlLocales.get([locale, 'moveDown']) ?? intlLocales.get(['en_US', 'moveDown'])}
                 >
                     <ArrowDownOutlined
                         className={classnames(`${clazzPrefix}-action`, `${clazzPrefix}-action-down`, (field.name < count - 1) ? undefined : `${clazzPrefix}-action-disabled`)}

@@ -325,7 +325,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                     >
                         <Space orientation='vertical'>
                             <Radio value={EntryChoiceType.EVERY_SECOND}>
-                                {ObjectUtils.firstNotNil(props?.localeProps?.everySecond, intlLocales.get([locale, 'everySecond']), intlLocales.get(['en_US', 'everySecond']))}
+                                {props?.localeProps?.everySecond ?? intlLocales.get([locale, 'everySecond']) ?? intlLocales.get(['en_US', 'everySecond'])}
                             </Radio>
                             <Radio
                                 value={EntryChoiceType.EVERY_INTERVAL}
@@ -334,7 +334,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalPrefix, intlLocales.get([locale, 'everyIntervalPrefix']), intlLocales.get(['en_US', 'everyIntervalPrefix']))}
+                                    {props?.localeProps?.everyIntervalPrefix ?? intlLocales.get([locale, 'everyIntervalPrefix']) ?? intlLocales.get(['en_US', 'everyIntervalPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -353,13 +353,13 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalSuffix, intlLocales.get([locale, 'everyIntervalSuffix']), intlLocales.get(['en_US', 'everyIntervalSuffix']))}
+                                    {props?.localeProps?.everyIntervalSuffix ?? intlLocales.get([locale, 'everyIntervalSuffix']) ?? intlLocales.get(['en_US', 'everyIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             {entryChoice === EntryChoiceType.CUSTOM && (
                                 <Radio value={EntryChoiceType.CUSTOM}>
                                     <Space>
-                                        {ObjectUtils.firstNotNil(props?.localeProps?.customExpression, intlLocales.get([locale, 'customExpression']), intlLocales.get(['en_US', 'customExpression']))}
+                                        {props?.localeProps?.customExpression ?? intlLocales.get([locale, 'customExpression']) ?? intlLocales.get(['en_US', 'customExpression'])}
                                         <code>{props?.value}</code>
                                     </Space>
                                 </Radio>
@@ -371,7 +371,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToPrefix, intlLocales.get([locale, 'fromToPrefix']), intlLocales.get(['en_US', 'fromToPrefix']))}
+                                    {props?.localeProps?.fromToPrefix ?? intlLocales.get([locale, 'fromToPrefix']) ?? intlLocales.get(['en_US', 'fromToPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -390,7 +390,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToMiddle, intlLocales.get([locale, 'fromToMiddle']), intlLocales.get(['en_US', 'fromToMiddle']))}
+                                    {props?.localeProps?.fromToMiddle ?? intlLocales.get([locale, 'fromToMiddle']) ?? intlLocales.get(['en_US', 'fromToMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -409,7 +409,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToSuffix, intlLocales.get([locale, 'fromToSuffix']), intlLocales.get(['en_US', 'fromToSuffix']))}
+                                    {props?.localeProps?.fromToSuffix ?? intlLocales.get([locale, 'fromToSuffix']) ?? intlLocales.get(['en_US', 'fromToSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -419,7 +419,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalPrefix, intlLocales.get([locale, 'fromIntervalPrefix']), intlLocales.get(['en_US', 'fromIntervalPrefix']))}
+                                    {props?.localeProps?.fromIntervalPrefix ?? intlLocales.get([locale, 'fromIntervalPrefix']) ?? intlLocales.get(['en_US', 'fromIntervalPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -438,7 +438,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalMiddle, intlLocales.get([locale, 'fromIntervalMiddle']), intlLocales.get(['en_US', 'fromIntervalMiddle']))}
+                                    {props?.localeProps?.fromIntervalMiddle ?? intlLocales.get([locale, 'fromIntervalMiddle']) ?? intlLocales.get(['en_US', 'fromIntervalMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -457,7 +457,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalSuffix, intlLocales.get([locale, 'fromIntervalSuffix']), intlLocales.get(['en_US', 'fromIntervalSuffix']))}
+                                    {props?.localeProps?.fromIntervalSuffix ?? intlLocales.get([locale, 'fromIntervalSuffix']) ?? intlLocales.get(['en_US', 'fromIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -467,7 +467,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToPrefix, intlLocales.get([locale, 'fromToPrefix']), intlLocales.get(['en_US', 'fromToPrefix']))}
+                                    {props?.localeProps?.fromToPrefix ?? intlLocales.get([locale, 'fromToPrefix']) ?? intlLocales.get(['en_US', 'fromToPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -486,7 +486,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToMiddle, intlLocales.get([locale, 'fromToMiddle']), intlLocales.get(['en_US', 'fromToMiddle']))}
+                                    {props?.localeProps?.fromToMiddle ?? intlLocales.get([locale, 'fromToMiddle']) ?? intlLocales.get(['en_US', 'fromToMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -505,7 +505,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToIntervalMiddle, intlLocales.get([locale, 'fromToIntervalMiddle']), intlLocales.get(['en_US', 'fromToIntervalMiddle']))}
+                                    {props?.localeProps?.fromToIntervalMiddle ?? intlLocales.get([locale, 'fromToIntervalMiddle']) ?? intlLocales.get(['en_US', 'fromToIntervalMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -524,7 +524,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalSuffix, intlLocales.get([locale, 'everyIntervalSuffix']), intlLocales.get(['en_US', 'everyIntervalSuffix']))}
+                                    {props?.localeProps?.everyIntervalSuffix ?? intlLocales.get([locale, 'everyIntervalSuffix']) ?? intlLocales.get(['en_US', 'everyIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -534,7 +534,7 @@ export const SecondPanel: React.ForwardRefExoticComponent<SecondPanelProps & Rea
                                 }}
                             >
                                 <Space orientation='vertical'>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.specificSecond, intlLocales.get([locale, 'specificSecond']), intlLocales.get(['en_US', 'specificSecond']))}
+                                    {props?.localeProps?.specificSecond ?? intlLocales.get([locale, 'specificSecond']) ?? intlLocales.get(['en_US', 'specificSecond'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (

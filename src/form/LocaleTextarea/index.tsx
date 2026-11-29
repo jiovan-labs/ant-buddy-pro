@@ -21,7 +21,7 @@ import { type TextAreaProps, type TextAreaRef } from 'antd/es/input/TextArea';
 import { ProFormTextArea, type ProFormFieldItemProps, useIntl } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
 import { type TabPaneProps as RcTabPaneProps } from '@rc-component/tabs/es/TabPanelList/TabPane';
-import { NanoidUtils, ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { NanoidUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
 import { type WithFalse, type ReadonlyTabsType, type RuleValidateScope } from '@/type/declaration';
@@ -450,7 +450,7 @@ export const LocaleTextarea: React.FC<LocaleTextareaProps> = (props?: LocaleText
                 items={[
                     {
                         key: 'default',
-                        label: ObjectUtils.firstNotNil(props?.localeProps?.default, intlLocales.get([locale, 'default']), intlLocales.get(['en_US', 'default'])),
+                        label: props?.localeProps?.default ?? intlLocales.get([locale, 'default']) ?? intlLocales.get(['en_US', 'default']),
                         children: buildEntryDom(false),
                     },
                     ...buildSwitchItems(),

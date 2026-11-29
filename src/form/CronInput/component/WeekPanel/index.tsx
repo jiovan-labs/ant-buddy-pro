@@ -484,13 +484,13 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
     }, [props?.value]);
 
     const weekSemantics: ReadonlyMap<string, string | undefined> = new Map<string, string | undefined>([
-        ['1', ObjectUtils.firstNotNil(props?.localeProps?.monday, intlLocales.get([locale, 'monday']), intlLocales.get(['en_US', 'monday']))],
-        ['2', ObjectUtils.firstNotNil(props?.localeProps?.tuesday, intlLocales.get([locale, 'tuesday']), intlLocales.get(['en_US', 'tuesday']))],
-        ['3', ObjectUtils.firstNotNil(props?.localeProps?.wednesday, intlLocales.get([locale, 'wednesday']), intlLocales.get(['en_US', 'wednesday']))],
-        ['4', ObjectUtils.firstNotNil(props?.localeProps?.thursday, intlLocales.get([locale, 'thursday']), intlLocales.get(['en_US', 'thursday']))],
-        ['5', ObjectUtils.firstNotNil(props?.localeProps?.friday, intlLocales.get([locale, 'friday']), intlLocales.get(['en_US', 'friday']))],
-        ['6', ObjectUtils.firstNotNil(props?.localeProps?.saturday, intlLocales.get([locale, 'saturday']), intlLocales.get(['en_US', 'saturday']))],
-        ['7', ObjectUtils.firstNotNil(props?.localeProps?.sunday, intlLocales.get([locale, 'sunday']), intlLocales.get(['en_US', 'sunday']))],
+        ['1', props?.localeProps?.monday ?? intlLocales.get([locale, 'monday']) ?? intlLocales.get(['en_US', 'monday'])],
+        ['2', props?.localeProps?.tuesday ?? intlLocales.get([locale, 'tuesday']) ?? intlLocales.get(['en_US', 'tuesday'])],
+        ['3', props?.localeProps?.wednesday ?? intlLocales.get([locale, 'wednesday']) ?? intlLocales.get(['en_US', 'wednesday'])],
+        ['4', props?.localeProps?.thursday ?? intlLocales.get([locale, 'thursday']) ?? intlLocales.get(['en_US', 'thursday'])],
+        ['5', props?.localeProps?.friday ?? intlLocales.get([locale, 'friday']) ?? intlLocales.get(['en_US', 'friday'])],
+        ['6', props?.localeProps?.saturday ?? intlLocales.get([locale, 'saturday']) ?? intlLocales.get(['en_US', 'saturday'])],
+        ['7', props?.localeProps?.sunday ?? intlLocales.get([locale, 'sunday']) ?? intlLocales.get(['en_US', 'sunday'])],
     ]);
 
     const buildWeekOptions = () => {
@@ -521,7 +521,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                         <Space orientation='vertical'>
                             {showBlank && (
                                 <Radio value={EntryChoiceType.BLANK_WEEK}>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.blankWeek, intlLocales.get([locale, 'blankWeek']), intlLocales.get(['en_US', 'blankWeek']))}
+                                    {props?.localeProps?.blankWeek ?? intlLocales.get([locale, 'blankWeek']) ?? intlLocales.get(['en_US', 'blankWeek'])}
                                 </Radio>
                             )}
                             <Radio
@@ -531,7 +531,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalPrefix, intlLocales.get([locale, 'everyIntervalPrefix']), intlLocales.get(['en_US', 'everyIntervalPrefix']))}
+                                    {props?.localeProps?.everyIntervalPrefix ?? intlLocales.get([locale, 'everyIntervalPrefix']) ?? intlLocales.get(['en_US', 'everyIntervalPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -550,19 +550,19 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalSuffix, intlLocales.get([locale, 'everyIntervalSuffix']), intlLocales.get(['en_US', 'everyIntervalSuffix']))}
+                                    {props?.localeProps?.everyIntervalSuffix ?? intlLocales.get([locale, 'everyIntervalSuffix']) ?? intlLocales.get(['en_US', 'everyIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             {entryChoice === EntryChoiceType.CUSTOM && (
                                 <Radio value={EntryChoiceType.CUSTOM}>
                                     <Space>
-                                        {ObjectUtils.firstNotNil(props?.localeProps?.customExpression, intlLocales.get([locale, 'customExpression']), intlLocales.get(['en_US', 'customExpression']))}
+                                        {props?.localeProps?.customExpression ?? intlLocales.get([locale, 'customExpression']) ?? intlLocales.get(['en_US', 'customExpression'])}
                                         <code>{props?.value}</code>
                                     </Space>
                                 </Radio>
                             )}
                             <Radio value={EntryChoiceType.EVERY_WEEK}>
-                                {ObjectUtils.firstNotNil(props?.localeProps?.everyWeek, intlLocales.get([locale, 'everyWeek']), intlLocales.get(['en_US', 'everyWeek']))}
+                                {props?.localeProps?.everyWeek ?? intlLocales.get([locale, 'everyWeek']) ?? intlLocales.get(['en_US', 'everyWeek'])}
                             </Radio>
                             <Radio
                                 value={EntryChoiceType.FROM_TO}
@@ -571,7 +571,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToPrefix, intlLocales.get([locale, 'fromToPrefix']), intlLocales.get(['en_US', 'fromToPrefix']))}
+                                    {props?.localeProps?.fromToPrefix ?? intlLocales.get([locale, 'fromToPrefix']) ?? intlLocales.get(['en_US', 'fromToPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -597,7 +597,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToMiddle, intlLocales.get([locale, 'fromToMiddle']), intlLocales.get(['en_US', 'fromToMiddle']))}
+                                    {props?.localeProps?.fromToMiddle ?? intlLocales.get([locale, 'fromToMiddle']) ?? intlLocales.get(['en_US', 'fromToMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -632,7 +632,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalPrefix, intlLocales.get([locale, 'fromIntervalPrefix']), intlLocales.get(['en_US', 'fromIntervalPrefix']))}
+                                    {props?.localeProps?.fromIntervalPrefix ?? intlLocales.get([locale, 'fromIntervalPrefix']) ?? intlLocales.get(['en_US', 'fromIntervalPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -658,7 +658,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalMiddle, intlLocales.get([locale, 'fromIntervalMiddle']), intlLocales.get(['en_US', 'fromIntervalMiddle']))}
+                                    {props?.localeProps?.fromIntervalMiddle ?? intlLocales.get([locale, 'fromIntervalMiddle']) ?? intlLocales.get(['en_US', 'fromIntervalMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -677,7 +677,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromIntervalSuffix, intlLocales.get([locale, 'fromIntervalSuffix']), intlLocales.get(['en_US', 'fromIntervalSuffix']))}
+                                    {props?.localeProps?.fromIntervalSuffix ?? intlLocales.get([locale, 'fromIntervalSuffix']) ?? intlLocales.get(['en_US', 'fromIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -687,7 +687,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToPrefix, intlLocales.get([locale, 'fromToPrefix']), intlLocales.get(['en_US', 'fromToPrefix']))}
+                                    {props?.localeProps?.fromToPrefix ?? intlLocales.get([locale, 'fromToPrefix']) ?? intlLocales.get(['en_US', 'fromToPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -706,7 +706,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToMiddle, intlLocales.get([locale, 'fromToMiddle']), intlLocales.get(['en_US', 'fromToMiddle']))}
+                                    {props?.localeProps?.fromToMiddle ?? intlLocales.get([locale, 'fromToMiddle']) ?? intlLocales.get(['en_US', 'fromToMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -725,7 +725,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.fromToIntervalMiddle, intlLocales.get([locale, 'fromToIntervalMiddle']), intlLocales.get(['en_US', 'fromToIntervalMiddle']))}
+                                    {props?.localeProps?.fromToIntervalMiddle ?? intlLocales.get([locale, 'fromToIntervalMiddle']) ?? intlLocales.get(['en_US', 'fromToIntervalMiddle'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -744,7 +744,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.everyIntervalSuffix, intlLocales.get([locale, 'everyIntervalSuffix']), intlLocales.get(['en_US', 'everyIntervalSuffix']))}
+                                    {props?.localeProps?.everyIntervalSuffix ?? intlLocales.get([locale, 'everyIntervalSuffix']) ?? intlLocales.get(['en_US', 'everyIntervalSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -754,7 +754,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                 }}
                             >
                                 <Space orientation='vertical'>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.specificWeek, intlLocales.get([locale, 'specificWeek']), intlLocales.get(['en_US', 'specificWeek']))}
+                                    {props?.localeProps?.specificWeek ?? intlLocales.get([locale, 'specificWeek']) ?? intlLocales.get(['en_US', 'specificWeek'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -783,7 +783,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                 }}
                             >
                                 <Space>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.monthLastWeekPrefix, intlLocales.get([locale, 'monthLastWeekPrefix']), intlLocales.get(['en_US', 'monthLastWeekPrefix']))}
+                                    {props?.localeProps?.monthLastWeekPrefix ?? intlLocales.get([locale, 'monthLastWeekPrefix']) ?? intlLocales.get(['en_US', 'monthLastWeekPrefix'])}
                                     <Form.Item noStyle={true} shouldUpdate={true}>
                                         {() => {
                                             return (
@@ -809,7 +809,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                             );
                                         }}
                                     </Form.Item>
-                                    {ObjectUtils.firstNotNil(props?.localeProps?.monthLastWeekSuffix, intlLocales.get([locale, 'monthLastWeekSuffix']), intlLocales.get(['en_US', 'monthLastWeekSuffix']))}
+                                    {props?.localeProps?.monthLastWeekSuffix ?? intlLocales.get([locale, 'monthLastWeekSuffix']) ?? intlLocales.get(['en_US', 'monthLastWeekSuffix'])}
                                 </Space>
                             </Radio>
                             <Radio
@@ -820,7 +820,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                             >
                                 <Space orientation='vertical'>
                                     <Space>
-                                        {ObjectUtils.firstNotNil(props?.localeProps?.monthOrderWeekPrefix, intlLocales.get([locale, 'monthOrderWeekPrefix']), intlLocales.get(['en_US', 'monthOrderWeekPrefix']))}
+                                        {props?.localeProps?.monthOrderWeekPrefix ?? intlLocales.get([locale, 'monthOrderWeekPrefix']) ?? intlLocales.get(['en_US', 'monthOrderWeekPrefix'])}
                                         <Form.Item noStyle={true} shouldUpdate={true}>
                                             {() => {
                                                 return (
@@ -839,7 +839,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                                 );
                                             }}
                                         </Form.Item>
-                                        {ObjectUtils.firstNotNil(props?.localeProps?.monthOrderWeekMiddle, intlLocales.get([locale, 'monthOrderWeekMiddle']), intlLocales.get(['en_US', 'monthOrderWeekMiddle']))}
+                                        {props?.localeProps?.monthOrderWeekMiddle ?? intlLocales.get([locale, 'monthOrderWeekMiddle']) ?? intlLocales.get(['en_US', 'monthOrderWeekMiddle'])}
                                         <Form.Item noStyle={true} shouldUpdate={true}>
                                             {() => {
                                                 return (
@@ -865,7 +865,7 @@ export const WeekPanel: React.ForwardRefExoticComponent<WeekPanelProps & React.R
                                                 );
                                             }}
                                         </Form.Item>
-                                        {ObjectUtils.firstNotNil(props?.localeProps?.monthOrderWeekSuffix, intlLocales.get([locale, 'monthOrderWeekSuffix']), intlLocales.get(['en_US', 'monthOrderWeekSuffix']))}
+                                        {props?.localeProps?.monthOrderWeekSuffix ?? intlLocales.get([locale, 'monthOrderWeekSuffix']) ?? intlLocales.get(['en_US', 'monthOrderWeekSuffix'])}
                                     </Space>
                                 </Space>
                             </Radio>

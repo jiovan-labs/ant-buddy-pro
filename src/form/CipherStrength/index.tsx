@@ -18,7 +18,6 @@
 import React from 'react';
 import { Row, Col, Form, Progress, theme } from 'antd';
 import { useIntl } from '@ant-design/pro-components';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import classnames from 'classnames';
 import zxcvbn from 'zxcvbn';
 import { type WithFalse, type BeforeAfterType } from '@/type/declaration';
@@ -252,11 +251,11 @@ export const CipherStrength: React.FC<CipherStrengthProps> = (props?: CipherStre
     };
 
     const buildCaptionDom = () => {
-        const veryWeak = ObjectUtils.firstNotNil(props?.localeProps?.veryWeak, intlLocales.get([locale, 'veryWeak']), intlLocales.get(['en_US', 'veryWeak']));
-        const weak = ObjectUtils.firstNotNil(props?.localeProps?.weak, intlLocales.get([locale, 'weak']), intlLocales.get(['en_US', 'weak']));
-        const medium = ObjectUtils.firstNotNil(props?.localeProps?.medium, intlLocales.get([locale, 'medium']), intlLocales.get(['en_US', 'medium']));
-        const strong = ObjectUtils.firstNotNil(props?.localeProps?.strong, intlLocales.get([locale, 'strong']), intlLocales.get(['en_US', 'strong']));
-        const veryStrong = ObjectUtils.firstNotNil(props?.localeProps?.veryStrong, intlLocales.get([locale, 'veryStrong']), intlLocales.get(['en_US', 'veryStrong']));
+        const veryWeak = props?.localeProps?.veryWeak ?? intlLocales.get([locale, 'veryWeak']) ?? intlLocales.get(['en_US', 'veryWeak']);
+        const weak = props?.localeProps?.weak ?? intlLocales.get([locale, 'weak']) ?? intlLocales.get(['en_US', 'weak']);
+        const medium = props?.localeProps?.medium ?? intlLocales.get([locale, 'medium']) ?? intlLocales.get(['en_US', 'medium']);
+        const strong = props?.localeProps?.strong ?? intlLocales.get([locale, 'strong']) ?? intlLocales.get(['en_US', 'strong']);
+        const veryStrong = props?.localeProps?.veryStrong ?? intlLocales.get([locale, 'veryStrong']) ?? intlLocales.get(['en_US', 'veryStrong']);
         return (
             <Row
                 className={classnames(`${clazzPrefix}-caption`, props?.captionClazz)}

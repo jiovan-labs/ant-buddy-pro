@@ -20,7 +20,7 @@ import { Avatar, Badge, Dropdown, Empty, Listy, Tabs, type BadgeProps, type Drop
 import { type TabPlacement } from 'antd/es/tabs';
 import { BellOutlined } from '@ant-design/icons';
 import { useIntl } from '@ant-design/pro-components';
-import { ArrayUtils, BooleanUtils, ObjectUtils } from '@jiovan-labs/ts-lang-utils';
+import { ArrayUtils, BooleanUtils } from '@jiovan-labs/ts-lang-utils';
 import { type Tab as RcTab } from '@rc-component/tabs/es/interface';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
@@ -448,7 +448,7 @@ export const NotifyBadge: React.FC<NotifyBadgeProps> = (props?: NotifyBadgeProps
                             className={`${clazzPrefix}-action-button`}
                             onClick={event => tab.onClear?.(event, tab.key ?? tab.presetStyle)}
                         >
-                            {ObjectUtils.firstNotNil(props?.localeProps?.clear, intlLocales.get([locale, 'clear']), intlLocales.get(['en_US', 'clear']))}
+                            {props?.localeProps?.clear ?? intlLocales.get([locale, 'clear']) ?? intlLocales.get(['en_US', 'clear'])}
                         </div>
                     )}
                     {showMore && (
@@ -456,7 +456,7 @@ export const NotifyBadge: React.FC<NotifyBadgeProps> = (props?: NotifyBadgeProps
                             className={`${clazzPrefix}-action-button`}
                             onClick={event => tab.onMore?.(event, tab.key ?? tab.presetStyle)}
                         >
-                            {ObjectUtils.firstNotNil(props?.localeProps?.more, intlLocales.get([locale, 'more']), intlLocales.get(['en_US', 'more']))}
+                            {props?.localeProps?.more ?? intlLocales.get([locale, 'more']) ?? intlLocales.get(['en_US', 'more'])}
                         </div>
                     )}
                 </div>

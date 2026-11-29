@@ -19,7 +19,6 @@ import React from 'react';
 import { type BadgeProps, type CheckboxProps, type TooltipProps } from 'antd';
 import { LikeOutlined, LikeFilled, DislikeOutlined, DislikeFilled, StarOutlined, StarFilled } from '@ant-design/icons';
 import { useIntl } from '@ant-design/pro-components';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import classnames from 'classnames';
 import { type AxisOrientationType } from '@/type/declaration';
 import { CountField, type CountFieldRef } from '@/field/CountField';
@@ -319,11 +318,11 @@ export const ThumbToggle: React.ForwardRefExoticComponent<ThumbToggleProps & Rea
     const detectIconTooltip = () => {
         switch (actionType) {
             case 'like':
-                return ObjectUtils.firstNotNil(props?.localeProps?.like, intlLocales.get([locale, 'like']), intlLocales.get(['en_US', 'like']));
+                return props?.localeProps?.like ?? intlLocales.get([locale, 'like']) ?? intlLocales.get(['en_US', 'like']);
             case 'dislike':
-                return ObjectUtils.firstNotNil(props?.localeProps?.dislike, intlLocales.get([locale, 'dislike']), intlLocales.get(['en_US', 'dislike']));
+                return props?.localeProps?.dislike ?? intlLocales.get([locale, 'dislike']) ?? intlLocales.get(['en_US', 'dislike']);
             case 'favorite':
-                return ObjectUtils.firstNotNil(props?.localeProps?.favorite, intlLocales.get([locale, 'favorite']), intlLocales.get(['en_US', 'favorite']));
+                return props?.localeProps?.favorite ?? intlLocales.get([locale, 'favorite']) ?? intlLocales.get(['en_US', 'favorite']);
             default:
                 return undefined;
         }

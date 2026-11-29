@@ -26,7 +26,7 @@ import { PropUtils } from '@/util/PropUtils';
 import { useFieldStyle } from './styles';
 
 
-export type AddonInputProps = Omit<ProFormFieldItemProps<InputProps, InputRef>, 'children'> & {
+export type AddonInputProps = Omit<ProFormFieldItemProps<InputProps, InputRef>, 'children' | 'addonBefore' | 'addonAfter'> & {
     /**
      * @description The CSS class prefix of the component
      * @description.zh-CN 组件的 CSS 类名前缀
@@ -97,6 +97,16 @@ export type AddonInputProps = Omit<ProFormFieldItemProps<InputProps, InputRef>, 
 
 
 /**
+ * antd 的 InputProps 把 addonBefore/addonAfter 标记为废弃（deprecated），直接读写会报 TS6385 提示。
+ * 本组件仍需兼容写在 fieldProps 里的旧写法，故用这个本地类型读取，避开废弃符号。
+ */
+type FieldAddonNodes = {
+    addonBefore?: React.ReactNode | (() => React.ReactNode | undefined);
+    addonAfter?: React.ReactNode | (() => React.ReactNode | undefined);
+};
+
+
+/**
  * Component for displaying a text input box with addon before/after which aiming to action like the early version of Input
  *
  * @author David Hsing
@@ -120,8 +130,13 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const [composingValue, setComposingValue] = React.useState<string | undefined>(undefined);
     const webkitBrowser = navigator.userAgent.indexOf('WebKit') !== -1;
 
-    const addonBeforeDom = (typeof props?.addonBefore === 'function') ? props.addonBefore() : props?.addonBefore;
-    const addonAfterDom = (typeof props?.addonAfter === 'function') ? props.addonAfter() : props?.addonAfter;
+    // Antd 6 仍支持 Input 的 addonBefore/addonAfter，只是标记为废弃。若这两个键留在 fieldProps 里，
+    // 会同时被本组件的 Space.Addon 和 Input 内置的 addon 各渲染一次（ProTable 场景下表现为两个 +）；
+    // 因此统一由 Space.Compact 接管：顶层 props 优先，其次回落到 fieldProps，并解析函数形态。
+    const resolveAddon = (node?: FieldAddonNodes['addonBefore']) => (typeof node === 'function') ? node() : node;
+    const fieldAddonNodes: FieldAddonNodes | undefined = props?.fieldProps;
+    const addonBeforeDom = resolveAddon(props?.addonBefore ?? fieldAddonNodes?.addonBefore);
+    const addonAfterDom = resolveAddon(props?.addonAfter ?? fieldAddonNodes?.addonAfter);
     const addonBeforeStyle = {
         cursor: cursorBefore,
         paddingInline: ObjectUtils.isNil(props?.paddingBefore) ? undefined : props?.paddingBefore,
@@ -147,7 +162,7 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const widthBlockClazz = !widthBlock ? undefined : `${clazzPrefix}-width-block`;
     const entryReadModeClazz = !entryReadMode ? undefined : `${clazzPrefix}-read-mode`;
     const entryImmutableClazz = !entryImmutable ? undefined : `${clazzPrefix}-immutable`;
-    const omitFieldProps = !props?.fieldProps ? {} : omit(props?.fieldProps, ['className', 'name', 'id', 'placeholder', 'allowClear', 'readOnly', 'disabled', 'value', 'onChange', 'onCompositionStart', 'onCompositionEnd']);
+    const omitFieldProps = !props?.fieldProps ? {} : omit(props?.fieldProps, ['className', 'name', 'id', 'placeholder', 'allowClear', 'readOnly', 'disabled', 'value', 'onChange', 'onCompositionStart', 'onCompositionEnd', 'addonBefore', 'addonAfter']);
 
     // IME 组合输入期间不写回表单，避免中文拼音的中间态覆盖输入框导致无法正常上屏
     const setFieldValue = (value: string) => {

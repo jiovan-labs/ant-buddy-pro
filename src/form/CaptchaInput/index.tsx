@@ -20,7 +20,7 @@ import { Form, Input, Button } from 'antd';
 import { type NamePath } from 'antd/es/form/interface';
 import { ProForm, type ProFormCaptchaProps, createProFormField, useIntl } from '@ant-design/pro-components';
 import { omit } from '@rc-component/util';
-import { ArrayUtils, ObjectUtils } from '@jiovan-labs/ts-lang-utils';
+import { ArrayUtils } from '@jiovan-labs/ts-lang-utils';
 import classnames from 'classnames';
 import { ConsoleUtils } from '@/util/ConsoleUtils';
 import { intlLocales } from './locales';
@@ -167,8 +167,8 @@ const CaptchaInputField: React.ForwardRefExoticComponent<CaptchaInputProps & Rea
     // Initialize the default props
     const {
         captchaTextRender = (timing: boolean, count: number) => {
-            const generate = ObjectUtils.firstNotNil(props?.localeProps?.generate, intlLocales.get([locale, 'generate']), intlLocales.get(['en_US', 'generate']));
-            const resend = ObjectUtils.firstNotNil(props?.localeProps?.resend, intlLocales.get([locale, 'resend']), intlLocales.get(['en_US', 'resend']));
+            const generate = props?.localeProps?.generate ?? intlLocales.get([locale, 'generate']) ?? intlLocales.get(['en_US', 'generate']);
+            const resend = props?.localeProps?.resend ?? intlLocales.get([locale, 'resend']) ?? intlLocales.get(['en_US', 'resend']);
             return (timing && count > 0) ? `${resend}(${count})` : generate;
         },
         countDown = 59,
@@ -322,7 +322,7 @@ const CaptchaInputField: React.ForwardRefExoticComponent<CaptchaInputProps & Rea
         >
             <Input
                 className={classnames(clazzPrefix, props?.className)}
-                value={ObjectUtils.firstNotNil(props?.initialValue, props?.value, props?.fieldProps?.value)}
+                value={props?.initialValue ?? props?.value ?? props?.fieldProps?.value}
                 onChange={props?.onChange ?? props?.fieldProps?.onChange}
                 {...omitFieldProps}
             />

@@ -21,7 +21,7 @@ import { type RcFile } from 'antd/es/upload/interface';
 import { UserOutlined, LoadingOutlined, PlusOutlined } from '@ant-design/icons';
 import { type ProFormFieldItemProps, createProFormField, useIntl } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
-import { FileUtils, NumberUtils, ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { FileUtils, NumberUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import ImgCrop, { type ImgCropProps } from 'antd-img-crop';
 import classnames from 'classnames';
@@ -329,10 +329,10 @@ const AvatarUploadField: React.ForwardRefExoticComponent<AvatarUploadProps & Rea
             if (!props?.uploadProps?.warnWithTypes) {
                 messageInvoker.open({
                     type: 'error',
-                    content: ObjectUtils.firstNotNil(props?.localeProps?.disallowType, intlLocales.get([locale, 'disallowType']), intlLocales.get(['en_US', 'disallowType'])),
+                    content: props?.localeProps?.disallowType ?? intlLocales.get([locale, 'disallowType']) ?? intlLocales.get(['en_US', 'disallowType']),
                 }).then(() => {});
             } else {
-                const template = ObjectUtils.firstNotNil(props?.localeProps?.allowTypes, intlLocales.get([locale, 'allowTypes']), intlLocales.get(['en_US', 'allowTypes']));
+                const template = props?.localeProps?.allowTypes ?? intlLocales.get([locale, 'allowTypes']) ?? intlLocales.get(['en_US', 'allowTypes']);
                 const types = StringUtils.join(props.uploadProps.allowedFileTypes.map(item => (item === 'image/jpeg') ? 'jpg' : StringUtils.substringAfterLast(item, '/')) as string[], '/');
                 messageInvoker.open({
                     type: 'error',
@@ -361,7 +361,7 @@ const AvatarUploadField: React.ForwardRefExoticComponent<AvatarUploadProps & Rea
             }
             // @ts-ignore
             if (fileSize > props.uploadProps.maxFileSize) {
-                const template = ObjectUtils.firstNotNil(props?.localeProps?.maxFileSize, intlLocales.get([locale, 'maxFileSize']), intlLocales.get(['en_US', 'maxFileSize']));
+                const template = props?.localeProps?.maxFileSize ?? intlLocales.get([locale, 'maxFileSize']) ?? intlLocales.get(['en_US', 'maxFileSize']);
                 messageInvoker.open({
                     type: 'error',
                     content: StringUtils.formatBrace(template, props.uploadProps.maxFileSize, props.uploadProps.fileSizeUint),
@@ -427,7 +427,7 @@ const AvatarUploadField: React.ForwardRefExoticComponent<AvatarUploadProps & Rea
         const innerDom = (
             <Space className={`${clazzPrefix}-upload-space`} size={4}>
                 {loading ? <LoadingOutlined /> : <PlusOutlined />}
-                {ObjectUtils.firstNotNil(props?.localeProps?.upload, intlLocales.get([locale, 'upload']), intlLocales.get(['en_US', 'upload']))}
+                {props?.localeProps?.upload ?? intlLocales.get([locale, 'upload']) ?? intlLocales.get(['en_US', 'upload'])}
             </Space>
         );
         return TooltipRender.renderTooltip(props?.tooltipCtrl, props?.tooltipProps, innerDom);
@@ -466,7 +466,7 @@ const AvatarUploadField: React.ForwardRefExoticComponent<AvatarUploadProps & Rea
             return uploadDom;
         }
         const omitCropProps = !props?.cropProps ? {} : omit(props.cropProps, ['modalClassName', 'modalTitle', 'rotationSlider']);
-        const cropModalTitle = ObjectUtils.firstNotNil(props?.localeProps?.cropModalTitle, intlLocales.get([locale, 'cropModalTitle']), intlLocales.get(['en_US', 'cropModalTitle']));
+        const cropModalTitle = props?.localeProps?.cropModalTitle ?? intlLocales.get([locale, 'cropModalTitle']) ?? intlLocales.get(['en_US', 'cropModalTitle']);
         return (
             <ImgCrop
                 modalClassName={classnames(`${clazzPrefix}-crop`, props?.cropProps?.modalClassName)}

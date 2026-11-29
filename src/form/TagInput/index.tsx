@@ -375,7 +375,7 @@ const TagInputField: React.ForwardRefExoticComponent<TagInputProps & React.RefAt
                 setTagContents(contents);
             } else {
                 if (warnExists && !proField) {
-                    messageInvoker.warning(ObjectUtils.firstNotNil(props?.localeProps?.tagExists, intlLocales.get([locale, 'tagExists']), intlLocales.get(['en_US', 'tagExists']))).then(() => {});
+                    messageInvoker.warning(props?.localeProps?.tagExists ?? intlLocales.get([locale, 'tagExists']) ?? intlLocales.get(['en_US', 'tagExists'])).then(() => {});
                 }
             }
         }
@@ -441,7 +441,7 @@ const TagInputField: React.ForwardRefExoticComponent<TagInputProps & React.RefAt
                                         if (tagContents?.indexOf(value) === -1 && (valueInteger === undefined || tagContents?.indexOf(valueInteger) === -1)) {
                                             return Promise.resolve();
                                         }
-                                        return Promise.reject(ObjectUtils.firstNotNil(props?.localeProps?.tagExists, intlLocales.get([locale, 'tagExists']), intlLocales.get(['en_US', 'tagExists'])));
+                                        return Promise.reject(props?.localeProps?.tagExists ?? intlLocales.get([locale, 'tagExists']) ?? intlLocales.get(['en_US', 'tagExists']));
                                     }
                                 }
                             ]}

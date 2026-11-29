@@ -19,7 +19,6 @@ import React from 'react';
 import { ConfigProvider, type TooltipProps } from 'antd';
 import { SkinOutlined } from '@ant-design/icons';
 import { SettingDrawer as ProSettingDrawer, type SettingDrawerProps as ProSettingDrawerProps, useIntl } from '@ant-design/pro-components';
-import { ObjectUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
 import { TooltipRender } from '@/render/TooltipRender';
@@ -149,7 +148,7 @@ export const SettingDrawer: React.ForwardRefExoticComponent<SettingDrawerProps &
                 }}
             >
                 {TooltipRender.renderTooltip(props?.tooltipCtrl, {
-                    title: ObjectUtils.firstNotNil(props?.localeProps?.theme, intlLocales.get([locale, 'theme']), intlLocales.get(['en_US', 'theme'])),
+                    title: props?.localeProps?.theme ?? intlLocales.get([locale, 'theme']) ?? intlLocales.get(['en_US', 'theme']),
                     ...props?.tooltipProps,
                 }, triggerDom)}
             </div>

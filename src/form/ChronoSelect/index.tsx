@@ -166,7 +166,7 @@ export const ChronoSelect: React.FC<ChronoSelectProps> = (props?: ChronoSelectPr
     const fieldStyle = useFieldStyle(clazzPrefix);
 
     const optionItems = unitTypes.map(item => ({
-        label: ObjectUtils.firstNotNil(ObjectUtils.getProp(props?.localeProps, item), intlLocales.get([locale, item]), intlLocales.get(['en_US', item])),
+        label: ObjectUtils.getProp(props?.localeProps, item) ?? intlLocales.get([locale, item]) ?? intlLocales.get(['en_US', item]),
         value: item,
     }));
 

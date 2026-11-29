@@ -8,7 +8,7 @@ group: Form
 
 AddonInput, provides a text input box with addonBefore and addonAfter properties, restoring the addon functionality from earlier versions of Ant Design Input component.
 
-In the new version of Ant Design, the Input component removed the addonBefore and addonAfter properties, recommending the use of Space.Compact mode instead. However, in practical use, directly using Space.Compact is not convenient and lacks the gray background effect of the old version's addon. The AddonInput component implements this using the new Space.Compact while preserving the visual effects and usage pattern of the old version.
+In the new version of Ant Design, `addonBefore` and `addonAfter` on Input are marked as deprecated (Space.Compact is recommended), but antd 6 still renders them, which is why an `addonBefore` left in `fieldProps` is rendered twice (once by `Space.Addon` and once by the Input's built-in addon). `AddonInput` takes over both properties consistently: it reads the top-level `addonBefore`/`addonAfter` first, falls back to `fieldProps`, and strips them from the props passed to `Input`, so they render exactly once and can be written directly inside `fieldProps` of ProTable/ProForm. The component is built on `Space.Compact` while preserving the visual effects and usage pattern of the old version.
 
 The typical scenario is adding fixed prefixes, suffixes, buttons or other content before and after the input box, such as adding protocol prefix and domain suffix for URL input.
 
@@ -33,7 +33,7 @@ import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 | Property       | Description                                    | Type                                                                      | Default              |
 |----------------|------------------------------------------------|---------------------------------------------------------------------------|----------------------|
 | clazzPrefix    | The CSS class prefix of the component          | `string`                                                                  | `'abp-addon-input'`  |
-| addonBefore    | The content before the input field             | `React.ReactNode \| (() => React.ReactNode \| undefined)`                 | -                    |
+| addonBefore    | The content before the input field (also accepted in `fieldProps`) | `React.ReactNode \| (() => React.ReactNode \| undefined)`                 | -                    |
 | addonAfter     | The content after the input field              | `React.ReactNode \| (() => React.ReactNode \| undefined)`                 | -                    |
 | cursorBefore   | The cursor before the input field              | `string`                                                                  | `'default'`          |
 | cursorAfter    | The cursor after the input field               | `string`                                                                  | `'default'`          |

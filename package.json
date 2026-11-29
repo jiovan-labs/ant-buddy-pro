@@ -1,6 +1,6 @@
 {
     "name": "@jiovan-labs/ant-buddy-pro",
-    "version": "2.0.11",
+    "version": "2.0.12",
     "title": "Ant Buddy Pro",
     "description": "Awesome components based on Ant Design & Ant ProComponents",
     "homepage": "https://jiovan-labs.github.io/ant-buddy-pro",
@@ -74,7 +74,7 @@
         "cross-env": "^10.1.0",
         "del-cli": "^7.0.0",
         "dumi": "^2.4.57",
-        "eslint": "^10.15.0",
+        "eslint": "^10.16.0",
         "eslint-plugin-jest": "^29.17.2",
         "father": "^4.6.44",
         "gh-pages": "^6.3.0",

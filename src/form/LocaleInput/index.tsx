@@ -23,7 +23,7 @@ import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseFo
 import Trigger, { type TriggerProps } from '@rc-component/trigger';
 import '@rc-component/trigger/assets/index.less';
 import { omit } from '@rc-component/util';
-import { ElementUtils, NanoidUtils, ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { ElementUtils, NanoidUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
 import { useEventListener } from 'ahooks';
 import classnames from 'classnames';
 import { type WithFalse, type BeforeAfterType, type RuleValidateScope } from '@/type/declaration';
@@ -452,7 +452,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
     const itemAddonDom = entryImmutable ?
         (typeof popupAddon === 'function' ? popupAddon() : popupAddon)
     : (
-        <Tooltip title={ObjectUtils.firstNotNil(popupConfirmProps?.setAsDefault, intlLocales.get([locale, 'setAsDefault']), intlLocales.get(['en_US', 'setAsDefault']))}>
+        <Tooltip title={popupConfirmProps?.setAsDefault ?? intlLocales.get([locale, 'setAsDefault']) ?? intlLocales.get(['en_US', 'setAsDefault'])}>
             {(typeof popupAddon === 'function') ? popupAddon() : popupAddon}
         </Tooltip>
     );
@@ -473,7 +473,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
         const addon = (!!itemAddonDom && ((before && popupAddonPos === 'before') || (!before && popupAddonPos === 'after'))) ? (
             (popupConfirmProps?.enabled !== false) ? (
                 <Popconfirm
-                    title={ObjectUtils.firstNotNil(popupConfirmProps?.sureSetAsDefault, intlLocales.get([locale, 'sureSetAsDefault']), intlLocales.get(['en_US', 'sureSetAsDefault']))}
+                    title={popupConfirmProps?.sureSetAsDefault ?? intlLocales.get([locale, 'sureSetAsDefault']) ?? intlLocales.get(['en_US', 'sureSetAsDefault'])}
                     okText={popupConfirmProps?.ok ?? intlLocales.get([locale, 'ok'])}
                     cancelText={popupConfirmProps?.cancel ?? intlLocales.get([locale, 'cancel'])}
                     disabled={entryImmutable}

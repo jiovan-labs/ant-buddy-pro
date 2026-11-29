@@ -21,7 +21,7 @@ import { type TabPosition } from 'antd/es/tabs';
 import { FieldTimeOutlined } from '@ant-design/icons';
 import { useIntl } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
-import { NanoidUtils, ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { NanoidUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
 import Trigger, { type TriggerProps } from '@rc-component/trigger';
 import '@rc-component/trigger/assets/index.less';
 import { omit } from '@rc-component/util';
@@ -592,9 +592,9 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
                                     }
                                     const validate = cronValidate(value, validateOptions);
                                     if (validate.isValid()) {
-                                        return Promise.resolve(ObjectUtils.firstNotNil(props?.localeProps?.validExpress, intlLocales.get([locale, 'validExpress']), intlLocales.get(['en_US', 'validExpress'])));
+                                        return Promise.resolve(props?.localeProps?.validExpress ?? intlLocales.get([locale, 'validExpress']) ?? intlLocales.get(['en_US', 'validExpress']));
                                     }
-                                    return Promise.reject(ObjectUtils.firstNotNil(props?.localeProps?.invalidExpress, intlLocales.get([locale, 'invalidExpress']), intlLocales.get(['en_US', 'invalidExpress'])));
+                                    return Promise.reject(props?.localeProps?.invalidExpress ?? intlLocales.get([locale, 'invalidExpress']) ?? intlLocales.get(['en_US', 'invalidExpress']));
                                 }
                             }
                         ]}
@@ -626,7 +626,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
                                 if (validateRule && !!event.target.value) {
                                     const validate = cronValidate(event.target.value, validateOptions);
                                     if (validate.isError()) {
-                                        messageInvoker.warning(ObjectUtils.firstNotNil(props?.localeProps?.invalidExpress, intlLocales.get([locale, 'invalidExpress']), intlLocales.get(['en_US', 'invalidExpress']))).then(() => {});
+                                        messageInvoker.warning(props?.localeProps?.invalidExpress ?? intlLocales.get([locale, 'invalidExpress']) ?? intlLocales.get(['en_US', 'invalidExpress'])).then(() => {});
                                     }
                                 }
                                 if (rawName && form) {
@@ -663,7 +663,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         const tabItems: CardTabsProps['items'] = [
             {
                 key: 'minute',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.minute, intlLocales.get([locale, 'minute']), intlLocales.get(['en_US', 'minute'])),
+                label: props?.localeProps?.minute ?? intlLocales.get([locale, 'minute']) ?? intlLocales.get(['en_US', 'minute']),
                 children: (
                     <MinutePanel
                         ref={minutePanelRef}
@@ -677,7 +677,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
             },
             {
                 key: 'hour',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.hour, intlLocales.get([locale, 'hour']), intlLocales.get(['en_US', 'hour'])),
+                label: props?.localeProps?.hour ?? intlLocales.get([locale, 'hour']) ?? intlLocales.get(['en_US', 'hour']),
                 children: (
                     <HourPanel
                         ref={hourPanelRef}
@@ -691,7 +691,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
             },
             {
                 key: 'day',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.day, intlLocales.get([locale, 'day']), intlLocales.get(['en_US', 'day'])),
+                label: props?.localeProps?.day ?? intlLocales.get([locale, 'day']) ?? intlLocales.get(['en_US', 'day']),
                 children: (
                     <DayPanel
                         ref={dayPanelRef}
@@ -706,7 +706,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
             },
             {
                 key: 'month',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.month, intlLocales.get([locale, 'month']), intlLocales.get(['en_US', 'month'])),
+                label: props?.localeProps?.month ?? intlLocales.get([locale, 'month']) ?? intlLocales.get(['en_US', 'month']),
                 children: (
                     <MonthPanel
                         ref={monthPanelRef}
@@ -721,7 +721,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
             },
             {
                 key: 'week',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.week, intlLocales.get([locale, 'week']), intlLocales.get(['en_US', 'week'])),
+                label: props?.localeProps?.week ?? intlLocales.get([locale, 'week']) ?? intlLocales.get(['en_US', 'week']),
                 children: (
                     <WeekPanel
                         ref={weekPanelRef}
@@ -739,7 +739,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         if (showSecond) {
             tabItems.unshift({
                 key: 'second',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.second, intlLocales.get([locale, 'second']), intlLocales.get(['en_US', 'second'])),
+                label: props?.localeProps?.second ?? intlLocales.get([locale, 'second']) ?? intlLocales.get(['en_US', 'second']),
                 children: (
                     <SecondPanel
                         ref={secondPanelRef}
@@ -755,7 +755,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         if (showYear) {
             tabItems.push({
                 key: 'year',
-                label: ObjectUtils.firstNotNil(props?.localeProps?.year, intlLocales.get([locale, 'year']), intlLocales.get(['en_US', 'year'])),
+                label: props?.localeProps?.year ?? intlLocales.get([locale, 'year']) ?? intlLocales.get(['en_US', 'year']),
                 children: (
                     <YearPanel
                         ref={yearPanelRef}
@@ -816,7 +816,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
                                                         setTriggerOpen(false);
                                                     }}
                                                 >
-                                                    {ObjectUtils.firstNotNil(props?.localeProps?.ok, intlLocales.get([locale, 'ok']), intlLocales.get(['en_US', 'ok']))}
+                                                    {props?.localeProps?.ok ?? intlLocales.get([locale, 'ok']) ?? intlLocales.get(['en_US', 'ok'])}
                                                 </Button>
                                             )}
                                         </Space>

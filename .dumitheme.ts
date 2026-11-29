@@ -51,6 +51,10 @@ export default defineThemeConfig({
                 link: '/layout',
             },
             {
+                title: 'Render',
+                link: '/render',
+            },
+            {
                 title: 'About',
                 link: '/about/contact',
             }
@@ -73,6 +77,10 @@ export default defineThemeConfig({
                 link: '/layout-cn',
             },
             {
+                title: '渲染',
+                link: '/render-cn',
+            },
+            {
                 title: '关于',
                 link: '/about/contact-cn',
             }
@@ -93,6 +101,10 @@ export default defineThemeConfig({
             {
                 title: '布局',
                 link: '/layout-tw',
+            },
+            {
+                title: '渲染',
+                link: '/render-tw',
             },
             {
                 title: '關于',

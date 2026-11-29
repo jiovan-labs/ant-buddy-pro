@@ -8,7 +8,7 @@ group: 表单
 
 AddonInput，提供了一个支持 addonBefore 和 addonAfter 属性的文本输入框组件，还原了早期版本 Ant Design Input 组件的 addon 功能。
 
-在新版 Ant Design 中，Input 组件移除了 addonBefore 和 addonAfter 属性，建议使用 Space.Compact 模式。但在实际使用中，直接使用 Space.Compact 不够方便，且没有旧版 addon 的灰色背景效果。AddonInput 组件使用新版 Space.Compact 实现，同时保留了旧版的视觉效果和使用方式。
+在新版 Ant Design 中，Input 的 `addonBefore`、`addonAfter` 已被标记为废弃（推荐改用 `Space.Compact`），但 antd 6 仍会渲染它们，这也是把 `addonBefore` 留在 `fieldProps` 里会被渲染两遍的原因（`Space.Addon` 一次、`Input` 内置 addon 一次）。`AddonInput` 统一接管这两个属性：优先取顶层 `addonBefore`/`addonAfter`，其次回落到 `fieldProps`，并从传给 `Input` 的 props 中剔除，保证只渲染一次，因此可以直接在 ProTable/ProForm 的 `fieldProps` 中书写。组件使用 `Space.Compact` 实现，同时保留了旧版的视觉效果和使用方式。
 
 典型的应用场景是，在输入框前后添加固定的前缀、后缀、按钮或其他内容，例如 URL 输入框添加协议前缀和域名后缀。
 
@@ -33,7 +33,7 @@ import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 | 属性          | 描述                       | 类型                                                      | 默认值              |
 |---------------|----------------------------|-----------------------------------------------------------|---------------------|
 | clazzPrefix   | 组件的 CSS 类名前缀        | `string`                                                  | `'abp-addon-input'` |
-| addonBefore   | 输入框前的内容             | `React.ReactNode \| (() => React.ReactNode \| undefined)` | -                   |
+| addonBefore   | 输入框前的内容（也可写在 `fieldProps` 里） | `React.ReactNode \| (() => React.ReactNode \| undefined)` | -                   |
 | addonAfter    | 输入框后的内容             | `React.ReactNode \| (() => React.ReactNode \| undefined)` | -                   |
 | cursorBefore  | 输入框前的内容的鼠标指针   | `string`                                                  | `'default'`         |
 | cursorAfter   | 输入框后的内容的鼠标指针   | `string`                                                  | `'default'`         |
