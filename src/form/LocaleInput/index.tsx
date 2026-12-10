@@ -325,15 +325,21 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
     };
     useEventListener('resize', handleWindowResize);
 
+    const entryImmutable = editContext.mode === 'read' || props?.proFieldProps?.mode === 'read' || props?.fieldProps?.readOnly || props?.proFieldProps?.readonly || props?.disabled || props?.fieldProps?.disabled;
     const addonEntryDom = (typeof addon === 'function') ? addon() : addon;
+    const entryAddonDisabled = !multilingual || entryImmutable;
     const buildEntryAddonDom = (before: boolean) => {
         if (!((before && addonPos === 'before') || (!before && addonPos === 'after'))) {
             return undefined;
         }
-        // 单语言模式下没有弹层可打开，addon 呈灰色禁用态
-        return multilingual ? addonEntryDom : <span className={`${clazzPrefix}-entry-addon-disabled`}>{addonEntryDom}</span>;
+        // 单语言模式或禁用/只读状态下没有弹层可打开，addon 呈灰色禁用态
+        return entryAddonDisabled ? (
+            <span className={`${clazzPrefix}-entry-addon-disabled`}>
+                {addonEntryDom}
+            </span>
+        ) : addonEntryDom;
     };
-    const entryAddonCursor = multilingual ? 'pointer' : 'not-allowed';
+    const entryAddonCursor = entryAddonDisabled ? 'not-allowed' : 'pointer';
 
     // noinspection DuplicatedCode
     const renderEntryReadonly = (dom: React.ReactNode) => (
@@ -356,10 +362,11 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
 
     const buildEntryDom = () => {
         const omitFieldProps = !props?.fieldProps ? {} : omit(props?.fieldProps, ['className', 'allowClear', 'addonBefore', 'addonAfter']);
+        const entryClazz = classnames(clazzPrefix, !multilingual && `${clazzPrefix}-single-language`, entryImmutable && `${clazzPrefix}-entry-immutable`);
         if (proField) {
             const restProps = !props ? {} : omit(props, ['allowClear', 'fieldProps', 'proFieldProps', 'clazzPrefix', 'addon', 'addonPos', 'defaultOpen', 'triggerProps', 'multilingual', 'proField', 'locale', 'popupInputProps', 'popupQuickTags', 'popupTagPos', 'popupAddon', 'popupAddonPos', 'popupShareProps', 'popupCloneProps', 'popupConfirmProps', 'popupProField']);
             return (
-                <div className={clazzPrefix}>
+                <div className={entryClazz}>
                     <AddonInput
                         addonBefore={buildEntryAddonDom(true)}
                         addonAfter={buildEntryAddonDom(false)}
@@ -383,7 +390,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
         } else {
             const restProps = omit(omitFieldProps, ['name', 'id', 'placeholder', 'onChange']);
             return (
-                <div className={clazzPrefix}>
+                <div className={entryClazz}>
                     <AddonInput
                         className={classnames(`${clazzPrefix}-entry-${fieldId}`, props?.className ?? props?.fieldProps?.className)}
                         placeholder={StringUtils.join(props?.placeholder) ?? props?.fieldProps?.placeholder}
@@ -410,9 +417,6 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
     if (!multilingual || (!props?.popupInputProps && !props?.popupQuickTags)) {
         return buildEntryDom();
     }
-
-    // noinspection DuplicatedCode
-    const entryImmutable = editContext.mode === 'read' || props?.proFieldProps?.mode === 'read' || props?.fieldProps?.readOnly || props?.proFieldProps?.readonly || props?.disabled || props?.fieldProps?.disabled;
 
     // 触发器容器（rc-trigger 用于定位的元素）在 proField 模式下包含了 ProForm 的校验反馈行，
     // 反馈行出现时容器底部会下移，导致弹层被顶开一段高度。这里按反馈行高度反向补偿偏移量。

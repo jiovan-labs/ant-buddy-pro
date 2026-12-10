@@ -66,6 +66,11 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
                 paddingBottom: 6,
             },
 
+            // 禁用/只读态下，弹层各语言项的操作 addon 与入口 addon 保持同一色号
+            [`&${token.componentCls}-popup-immutable ${token.componentCls}-locale-action`]: {
+                color: token.colorTextTertiary,
+            },
+
             [`&${token.componentCls}-popup-immutable ${token.componentCls}-popup-list ${token.componentCls}-popup-list-item ${token.antCls}-form-item`]: {
                 marginBottom: `0 !important`,
 
@@ -116,9 +121,15 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
             }
         },
 
-        // 单语言模式下 addon 无可打开的弹层，呈灰色禁用态
+        // 单语言模式或禁用/只读状态下，addon 整个插槽及内容统一降低一个色号
+        [`${token.componentCls}-single-language, ${token.componentCls}-entry-immutable`]: {
+            [`${token.antCls}-space-addon`]: {
+                color: token.colorTextTertiary,
+            },
+        },
+
         [`${token.componentCls}-entry-addon-disabled`]: {
-            color: token.colorTextDisabled,
+            color: token.colorTextTertiary,
             cursor: 'not-allowed',
         },
 
@@ -143,6 +154,7 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
             [`&-addon`]: {
                 flex: 'none',
                 width: 'fit-content',
+                color: token.colorTextTertiary,
             }
         }
     };
