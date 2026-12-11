@@ -553,7 +553,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
                 const itemDom = (
                     <AddonInput
                         key={tag}
-                        name={rawName ? `${rawName}[${tag}]` : undefined}
+                        name={rawName ? `${rawName}__${tag}` : undefined}
                         addonBefore={beforeDom}
                         addonAfter={afterDom}
                         {...restProps}
@@ -570,7 +570,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
                             readOnly: props.readonly || props?.fieldProps?.readOnly || fieldProps?.readOnly,
                             onChange: (event: any) => {
                                 if (!popupProField && rawName) {
-                                    form?.setFieldValue(`${rawName}[${tag}]`, event.target.value);
+                                    form?.setFieldValue(`${rawName}__${tag}`, event.target.value);
                                 }
                                 fieldProps?.onChange?.(event);
                             },
@@ -606,7 +606,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
                 const itemDom = (
                     <AddonInput
                         key={tag}
-                        name={rawName ? `${rawName}[${tag}]` : undefined}
+                        name={rawName ? `${rawName}__${tag}` : undefined}
                         addonBefore={beforeDom}
                         addonAfter={afterDom}
                         fieldProps={{
@@ -622,7 +622,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
                             readOnly: props.readonly || props?.fieldProps?.readOnly,
                             onChange: (event: any) => {
                                 if (!popupProField && rawName) {
-                                    form?.setFieldValue(`${rawName}[${tag}]`, event.target.value);
+                                    form?.setFieldValue(`${rawName}__${tag}`, event.target.value);
                                 }
                             },
                             onCompositionStart: () => {
