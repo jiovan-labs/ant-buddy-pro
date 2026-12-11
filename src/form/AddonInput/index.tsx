@@ -136,7 +136,8 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
 
     const fieldStyle = useFieldStyle(clazzPrefix);
     const compositionRef = React.useRef<boolean>(false);
-    const [composingValue, setComposingValue] = React.useState<string | undefined>(undefined);
+    // 本地输入值：变更时先同步写入，避免表单订阅晚一拍时用旧值回写受控 input，导致光标跳到末尾
+    const [inputValue, setInputValue] = React.useState<string | undefined>(undefined);
     const webkitBrowser = navigator.userAgent.indexOf('WebKit') !== -1;
 
     // Antd 6 仍支持 Input 的 addonBefore/addonAfter，只是标记为废弃。若这两个键留在 fieldProps 里，
@@ -159,8 +160,19 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const fieldName = !simpleName ? undefined : (formListContext?.listName ? [...formListContext.listName, simpleName] : simpleName);
     // 注意：useWatch 必须无条件调用（hooks 数量恒定），未绑定表单时使用内部实例与占位字段名，其返回值被忽略
     const [fallbackForm] = Form.useForm();
-    const watchedValue = Form.useWatch(fieldName ?? '__abp_watch_placeholder__', form ?? fallbackForm);
-    const fieldValue = !simpleName ? props?.fieldProps?.value : watchedValue;
+    const formStore = form ?? fallbackForm;
+    const watchedValue = Form.useWatch(fieldName ?? '__abp_watch_placeholder__', formStore);
+    // useWatch 只负责触发重渲染；值直接读 store，避免订阅值晚一拍时先用旧值回写受控 input，导致光标跳到末尾
+    const fieldValue = !simpleName ? props?.fieldProps?.value : (fieldName ? formStore.getFieldValue(fieldName) : watchedValue);
+    React.useEffect(() => {
+        if (!simpleName || inputValue === undefined || compositionRef.current) {
+            return;
+        }
+        // 表单值已追上本次输入（或已被外部改写）后释放本地覆盖，恢复以表单为唯一数据源
+        if (watchedValue !== undefined || formStore.getFieldValue(fieldName) === inputValue) {
+            setInputValue(undefined);
+        }
+    }, [inputValue, watchedValue, simpleName, fieldName, formStore]);
     const inputWidth = !widthBlock ? undefined : (PropUtils.calculateWidth(props?.width ?? (typeof props?.fieldProps?.style?.width === 'string' ? props.fieldProps.style.width : undefined)));
 
     const entryReadMode = editContext.mode === 'read' || props?.proFieldProps?.mode === 'read';
@@ -183,13 +195,12 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const handleChange = (event: any) => {
         if (compositionRef.current) {
             // IME 组合期间用本地 state 承接输入，避免受控 value 回灌覆盖拼音
-            setComposingValue(event.target.value);
+            setInputValue(event.target.value);
             return;
         }
-        // 无表单绑定时 Input 默认非受控，用本地 state 持续维护值，避免受控/非受控切换重置 DOM
-        if (!simpleName) {
-            setComposingValue(event.target.value);
-        }
+        // 先用本地 state 承接本次输入，保证同一次事件提交时 value 已是新值；
+        // 否则表单订阅晚一拍，React 会先按旧 value 回写受控 input，光标被挤到末尾
+        setInputValue(event.target.value);
         setFieldValue(event.target.value);
         props?.fieldProps?.onChange?.(event);
     };
@@ -203,8 +214,8 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
         compositionRef.current = false;
         props?.fieldProps?.onCompositionEnd?.(event);
         const finalValue = event.currentTarget.value;
-        // 有表单绑定时回退到 form 值；无绑定时保留本地值，避免切回非受控导致中文被清空
-        setComposingValue(simpleName ? undefined : finalValue);
+        // 保留最终值，待表单追上后再释放；直接清空会让受控 input 先回写旧值，光标跳到末尾
+        setInputValue(finalValue);
         // WebKit（Chrome）的 compositionEnd 晚于最后一次 onChange，需补写最终值
         if (webkitBrowser) {
             setFieldValue(finalValue);
@@ -226,7 +237,7 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
                             className={classnames (`${clazzPrefix}-input`, props?.fieldProps?.className)}
                             placeholder={StringUtils.join(props?.placeholder) ?? props?.fieldProps?.placeholder}
                             name={simpleName}
-                            value={composingValue ?? (entryReadMode ? (fieldValue || props?.proFieldProps?.emptyText || '-') :fieldValue)}
+                            value={inputValue ?? (entryReadMode ? (fieldValue || props?.proFieldProps?.emptyText || '-') :fieldValue)}
                             allowClear={!entryImmutable && props?.allowClear !== false && props?.fieldProps?.allowClear !== false}
                             readOnly={entryReadMode || entryReadonly}
                             disabled={entryDisabled}
@@ -258,7 +269,7 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
                         className={classnames (`${clazzPrefix}-input`, props?.fieldProps?.className)}
                         name={simpleName}
                         placeholder={StringUtils.join(props?.placeholder) ?? props?.fieldProps?.placeholder}
-                        value={composingValue ?? (entryReadMode ? (fieldValue || props?.proFieldProps?.emptyText || '-') :fieldValue)}
+                        value={inputValue ?? (entryReadMode ? (fieldValue || props?.proFieldProps?.emptyText || '-') :fieldValue)}
                         readOnly={entryReadMode || entryReadonly}
                         disabled={entryDisabled}
                         style={!inputWidth ? undefined : { width: inputWidth }}

@@ -439,6 +439,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
 
     // 触发器容器（rc-trigger 用于定位的元素）在 proField 模式下包含了 ProForm 的校验反馈行，
     // 反馈行出现时容器底部会下移，导致弹层被顶开一段高度。这里按反馈行高度反向补偿偏移量。
+    // noinspection DuplicatedCode
     const entryElementRef = React.useRef<HTMLDivElement>(null);
     const updateTriggerOffset = React.useCallback(() => {
         const element = entryElementRef.current;
