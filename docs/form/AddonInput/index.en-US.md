@@ -28,6 +28,12 @@ import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 
 <code src="./demo-2.en-US.tsx"></code>
 
+### Convert Value
+
+`convertValue` converts the backend value into the value displayed by the component (store → display), while `transform` converts the form value back on submit (store → payload). The example below loads `+86`, displays it as `86`, and submits it back as `+86`.
+
+<code src="./demo-3.en-US.tsx"></code>
+
 ## Properties
 
 | Property      | Description                                                        | Type                                                      | Default             |

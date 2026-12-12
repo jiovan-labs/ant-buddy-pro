@@ -28,6 +28,12 @@ import { AddonInput } from '@jiovan-labs/ant-buddy-pro';
 
 <code src="./demo-2.zh-CN.tsx"></code>
 
+### 值转换
+
+`convertValue` 负责把后端数据转换为组件显示值（存储值 → 显示值），`transform` 负责在提交时把表单值转换回去（存储值 → 提交数据）。下面示例加载 `+86`，显示为 `86`，提交时再转换回 `+86`。
+
+<code src="./demo-3.zh-CN.tsx"></code>
+
 ## 组件属性
 
 | 属性          | 描述                                       | 类型                                                      | 默认值              |

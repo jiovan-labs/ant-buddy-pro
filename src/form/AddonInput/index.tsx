@@ -19,7 +19,7 @@ import React from 'react';
 import { Form, Input, Space, theme, type InputProps, type InputRef } from 'antd';
 import { ProForm, FormListContext, type ProFormFieldItemProps } from '@ant-design/pro-components';
 import { EditOrReadOnlyContext } from '@ant-design/pro-components/es/form/BaseForm/EditOrReadOnlyContext.js';
-import { StringUtils } from '@jiovan-labs/ts-lang-utils';
+import { ObjectUtils, StringUtils } from '@jiovan-labs/ts-lang-utils';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
 import { PropUtils } from '@/util/PropUtils';
@@ -136,6 +136,8 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
 
     const fieldStyle = useFieldStyle(clazzPrefix);
     const compositionRef = React.useRef<boolean>(false);
+    // convertValue 防重复转换的类型缓存，策略与 ProComponents FormItem 保持一致
+    const convertValueTypeRef = React.useRef<{ source: string; target: string } | undefined>(undefined);
     // 本地输入值：变更时先同步写入，避免表单订阅晚一拍时用旧值回写受控 input，导致光标跳到末尾
     const [inputValue, setInputValue] = React.useState<string | undefined>(undefined);
     const webkitBrowser = navigator.userAgent.indexOf('WebKit') !== -1;
@@ -163,7 +165,21 @@ export const AddonInput: React.FC<AddonInputProps> = (props?: AddonInputProps) =
     const formStore = form ?? fallbackForm;
     const watchedValue = Form.useWatch(fieldName ?? '__abp_watch_placeholder__', formStore);
     // useWatch 只负责触发重渲染；值直接读 store，避免订阅值晚一拍时先用旧值回写受控 input，导致光标跳到末尾
-    const fieldValue = !simpleName ? props?.fieldProps?.value : (fieldName ? formStore.getFieldValue(fieldName) : watchedValue);
+    const rawFieldValue = !simpleName ? props?.fieldProps?.value : (fieldName ? formStore.getFieldValue(fieldName) : watchedValue);
+    // AddonInput 直接读取 store 渲染 Input，绕过了 ProForm.Item 的 getValueProps，
+    // 因此这里手动执行 convertValue（存储值 -> 显示值），并复用 ProComponents 的类型防重复策略，
+    // 避免用户输入回写显示域的值后被二次转换。
+    const convertValue = props?.convertValue;
+    let fieldValue = rawFieldValue;
+    if (convertValue) {
+        const valueType = ObjectUtils.getTypeof(rawFieldValue);
+        const cachedTypes = convertValueTypeRef.current;
+        const shouldReuseComponentValue = !!cachedTypes && cachedTypes.source !== cachedTypes.target && valueType === cachedTypes.target;
+        if (!shouldReuseComponentValue) {
+            fieldValue = convertValue(rawFieldValue, fieldName ?? simpleName ?? '', formStore.getFieldsValue(true)) ?? rawFieldValue;
+            convertValueTypeRef.current = { source: valueType, target: ObjectUtils.getTypeof(fieldValue) };
+        }
+    }
     React.useEffect(() => {
         if (!simpleName || inputValue === undefined || compositionRef.current) {
             return;
