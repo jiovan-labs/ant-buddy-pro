@@ -68,6 +68,7 @@ export { SectionTitle, type SectionTitleProps } from './layout/SectionTitle';
 export { SpaceBox, type SpaceBoxProps } from './layout/SpaceBox';
 export { SchemaRender } from './render/SchemaRender';
 export { SelectRender } from './render/SelectRender';
+export { TagRender, type TagRenderOptions, type TagRenderTagProps } from './render/TagRender';
 export { TooltipRender } from './render/TooltipRender';
 export { ChildUtils } from './util/ChildUtils';
 export { ConsoleUtils } from './util/ConsoleUtils';

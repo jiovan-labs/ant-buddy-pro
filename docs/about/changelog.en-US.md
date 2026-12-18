@@ -9,6 +9,9 @@ order: 2
 
 Here are some milestone versions of the changelog:
 
+  - **v2.0.19** (2026-12-18)
+    - Add `render/TagRender`, to render a single item or a group of items as tags
+
   - **v2.0.8** (2026-11-26)
     - Add `util/LocaleUtils`
     - Add `util/SizeUtils`

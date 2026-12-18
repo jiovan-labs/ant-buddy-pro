@@ -9,6 +9,9 @@ order: 2
 
 以下是一些裏程碑版本的更新軌跡：
 
+  - **v2.0.19** (2026-12-18)
+    - 增加 `render/TagRender`，用於將單筆或一組資料渲染為 Tag
+
   - **v2.0.8** (2026-11-26)
     - 增加 `util/LocaleUtils`
     - 增加 `util/SizeUtils`

@@ -9,6 +9,9 @@ order: 2
 
 以下是一些里程碑版本的更新轨迹：
 
+  - **v2.0.19** (2026-12-18)
+    - 增加 `render/TagRender`，用于将单个或一组数据渲染为 Tag
+
   - **v2.0.8** (2026-11-26)
     - 增加 `util/LocaleUtils`
     - 增加 `util/SizeUtils`
