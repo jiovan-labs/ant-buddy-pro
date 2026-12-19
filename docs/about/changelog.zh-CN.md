@@ -9,6 +9,9 @@ order: 2
 
 以下是一些里程碑版本的更新轨迹：
 
+  - **v2.0.20** (2026-12-19)
+    - 增加 `util/HolderUtils`，用于初始化静态方法的全局 holderRender
+
   - **v2.0.19** (2026-12-18)
     - 增加 `render/TagRender`，用于将单个或一组数据渲染为 Tag
 

@@ -9,6 +9,9 @@ order: 2
 
 Here are some milestone versions of the changelog:
 
+  - **v2.0.20** (2026-12-19)
+    - Add `util/HolderUtils`, to initialize the global holder render for static methods
+
   - **v2.0.19** (2026-12-18)
     - Add `render/TagRender`, to render a single item or a group of items as tags
 

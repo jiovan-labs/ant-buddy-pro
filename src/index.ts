@@ -77,6 +77,7 @@ export { DesignUtils } from './util/DesignUtils';
 export { ElementUtils } from './util/ElementUtils';
 export { FieldUtils } from './util/FieldUtils';
 export { FileUtils } from './util/FileUtils';
+export { HolderUtils } from './util/HolderUtils';
 export { IconUtils } from './util/IconUtils';
 export { ImageUtils } from './util/ImageUtils';
 export { LocaleUtils } from './util/LocaleUtils';

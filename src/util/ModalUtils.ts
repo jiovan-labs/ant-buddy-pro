@@ -17,6 +17,7 @@
 
 import { Modal, type ModalFuncProps } from 'antd';
 import { withConfirm, withInfo, withWarn, withSuccess, withError } from 'antd/es/modal/confirm';
+import { HolderUtils } from '@/util/HolderUtils';
 
 
 /**
@@ -34,6 +35,7 @@ export abstract class ModalUtils {
      */
     public static confirm = (props?: ModalFuncProps, preprocess?: boolean): void => {
         if (props) {
+            HolderUtils.initHolderRender();
             Modal.confirm(preprocess ? withConfirm(props) : props);
         }
     }
@@ -46,6 +48,7 @@ export abstract class ModalUtils {
      */
     public static info = (props?: ModalFuncProps, preprocess?: boolean): void => {
         if (props) {
+            HolderUtils.initHolderRender();
             Modal.info(preprocess ? withInfo(props) : props);
         }
     }
@@ -58,6 +61,7 @@ export abstract class ModalUtils {
      */
     public static warn = (props?: ModalFuncProps, preprocess?: boolean): void => {
         if (props) {
+            HolderUtils.initHolderRender();
             Modal.warning(preprocess ? withWarn(props) : props);
         }
     }
@@ -70,6 +74,7 @@ export abstract class ModalUtils {
      */
     public static success = (props?: ModalFuncProps, preprocess?: boolean): void => {
         if (props) {
+            HolderUtils.initHolderRender();
             Modal.success(preprocess ? withSuccess(props) : props);
         }
     }
@@ -82,6 +87,7 @@ export abstract class ModalUtils {
      */
     public static error = (props?: ModalFuncProps, preprocess?: boolean): void => {
         if (props) {
+            HolderUtils.initHolderRender();
             Modal.error(preprocess ? withError(props) : props);
         }
     }
