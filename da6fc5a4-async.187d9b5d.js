@@ -1,0 +1,2 @@
+(("undefined"!=typeof globalThis?globalThis:self)["makoChunk_@jiovan-labs/ant-buddy-pro"]=("undefined"!=typeof globalThis?globalThis:self)["makoChunk_@jiovan-labs/ant-buddy-pro"]||[]).push([["da6fc5a4"],{da6fc5a4:function(a,e,l){"use strict";l.d(e,"__esModule",{value:!0}),l.d(e,"demos",{enumerable:!0,get:function(){return n;}}),l("d4f723a8");let n={};}}]);
+//# sourceMappingURL=da6fc5a4-async.187d9b5d.js.map
