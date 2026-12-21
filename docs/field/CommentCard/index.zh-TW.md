@@ -32,3 +32,4 @@ import { CommentCard } from '@jiovan-labs/ant-buddy-pro';
 | content        | 評論的主要內容                 | `React.ReactNode`     | -                    |
 | datetime       | 包含要顯示時間的日期時間元素   | `React.ReactNode`     | -                    |
 | actions        | 在評論內容下方呈現的操作項列表 | `React.ReactNode[]`   | -                    |
+| widthBlock     | 是否匹配父節點的寬度           | `boolean`             | -                    |

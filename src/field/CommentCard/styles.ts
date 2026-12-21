@@ -28,6 +28,16 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
             flexDirection: 'column',
             paddingTop: unit(token.padding),
 
+            [`&&-width-block`]: {
+                width: '100%',
+
+                [`${token.componentCls}-actions`]: {
+                    [`> ${token.antCls}-space-item`]: {
+                        width: '100%',
+                    }
+                }
+            },
+
             // Avatar
             [`&-avatar`]: {
                 display: 'inline-block',
@@ -85,6 +95,7 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
                     display: 'flex',
                     flexDirection: 'row',
                     gap: token.marginSM,
+                    width: '100%',
                 }
             },
 

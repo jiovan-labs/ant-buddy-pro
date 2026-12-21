@@ -32,3 +32,4 @@ import { CommentCard } from '@jiovan-labs/ant-buddy-pro';
 | content          | The main content of the comment                  | `React.ReactNode`       | -                      |
 | datetime         | A datetime element containing the time           | `React.ReactNode`       | -                      |
 | actions          | List of action items rendered below the content  | `React.ReactNode[]`     | -                      |
+| widthBlock       | Whether to match the width of parent element or not | `boolean`             | -                      |

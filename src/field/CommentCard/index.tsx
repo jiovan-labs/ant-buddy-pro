@@ -78,6 +78,13 @@ export type CommentCardProps = React.PropsWithChildren<{
      * @description.zh-TW 包含要顯示時間的日期時間元素
      */
     datetime?: React.ReactNode;
+
+    /**
+     * @description Whether to match the width of parent element or not
+     * @description.zh-CN 是否匹配父节点的宽度
+     * @description.zh-TW 是否匹配父節點的寬度
+     */
+    widthBlock?: boolean;
 }>;
 
 
@@ -89,6 +96,7 @@ export type CommentCardProps = React.PropsWithChildren<{
 export const CommentCard: React.FC<CommentCardProps> = (props?: CommentCardProps) => {
     const clazzPrefix = props?.clazzPrefix ?? 'abp-comment-card';
     const fieldStyle = useFieldStyle(clazzPrefix);
+    const widthBlockClazz = !props?.widthBlock ? undefined : `${clazzPrefix}-width-block`;
 
     const renderNested = (nestedChildren: React.ReactNode) => (
         <div className={classnames(`${clazzPrefix}-nested`)}>{nestedChildren}</div>
@@ -124,7 +132,7 @@ export const CommentCard: React.FC<CommentCardProps> = (props?: CommentCardProps
     );
 
     return (
-        <div className={classnames(clazzPrefix, fieldStyle.hashId, props?.containerClazz)} style={props?.containerStyle}>
+        <div className={classnames(clazzPrefix, fieldStyle.hashId, widthBlockClazz, props?.containerClazz)} style={props?.containerStyle}>
             <div className={`${clazzPrefix}-inner`}>
                 {avatarDom}
                 {contentDom}

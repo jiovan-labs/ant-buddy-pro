@@ -34,6 +34,7 @@ export default () => {
                 author='David Hsing'
                 content={`The quick brown fox jumps over a lazy dog. ${RandomUtils.randomString(6)}`}
                 datetime={`2024-10-${RandomUtils.randomInteger(10, 32)} ${RandomUtils.randomInteger(10, 24)}:35:36`}
+                widthBlock={true}
                 actions={[(
                     <CollapseForm
                         closedEntry='Reply'
