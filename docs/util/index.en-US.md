@@ -18,48 +18,48 @@ import { DatasetUtils, HolderUtils, ModalUtils } from '@jiovan-labs/ant-buddy-pr
 
 ## Ant Design integration
 
-| Utility        | Purpose                                                                                    |
-|----------------|--------------------------------------------------------------------------------------------|
-| DatasetUtils   | Converts request results into the data shapes required by `ProTable` / `ProDescriptions`    |
-| DesignUtils    | Design token and theme helpers                                                             |
-| FieldUtils     | Form field helpers                                                                         |
-| HolderUtils    | Initializes the global `holderRender` used by static methods                               |
-| IconUtils      | Icon helpers                                                                               |
-| ModalUtils     | Wrappers for static Modal methods, with preprocessing and no context warning               |
+| Utility | Purpose |
+|---|---|
+| [DatasetUtils](/util/dataset-utils) | Converts request results into the data shapes required by `ProTable` / `ProDescriptions` |
+| [DesignUtils](/util/design-utils) | Design token and theme helpers |
+| [FieldUtils](/util/field-utils) | Form field helpers |
+| [HolderUtils](/util/holder-utils) | Initializes the global `holderRender` used by static methods |
+| [IconUtils](/util/icon-utils) | Icon helpers |
+| [ModalUtils](/util/modal-utils) | Wrappers for static Modal methods, with preprocessing and no context warning |
 
 ## React and DOM
 
-| Utility       | Purpose                                                            |
-|---------------|--------------------------------------------------------------------|
-| ChildUtils    | React children helpers                                             |
-| ElementUtils  | HTML element helpers                                               |
-| NodeUtils     | Converts React nodes to strings and inspects node content          |
-| ReactUtils    | React runtime information, such as the major version               |
-| ParticleUtils | Helpers for `tsParticles` effects                                  |
-| TriggerUtils  | Trigger helpers                                                    |
+| Utility | Purpose |
+|---|---|
+| [ChildUtils](/util/child-utils) | React children helpers |
+| [ElementUtils](/util/element-utils) | HTML element helpers |
+| [NodeUtils](/util/node-utils) | Converts React nodes to strings and inspects node content |
+| [ReactUtils](/util/react-utils) | React runtime information, such as the major version |
+| [ParticleUtils](/util/particle-utils) | Helpers for `tsParticles` effects |
+| [TriggerUtils](/util/trigger-utils) | Trigger helpers |
 
 ## Data, props, and styles
 
-| Utility      | Purpose                                                                |
-|--------------|------------------------------------------------------------------------|
-| PropUtils    | Omits / forwards ProComponents props and resolves width presets        |
-| SizeUtils    | Size resolution                                                        |
-| StyleUtils   | Style helpers                                                          |
-| LocaleUtils  | Locale code normalization                                              |
+| Utility | Purpose |
+|---|---|
+| [PropUtils](/util/prop-utils) | Omits / forwards ProComponents props and resolves width presets |
+| [SizeUtils](/util/size-utils) | Size resolution |
+| [StyleUtils](/util/style-utils) | Style helpers |
+| [LocaleUtils](/util/locale-utils) | Locale code normalization |
 
 ## Files and images
 
-| Utility     | Purpose                                  |
-|-------------|------------------------------------------|
-| FileUtils   | File reading and processing              |
-| ImageUtils  | Image processing                         |
+| Utility | Purpose |
+|---|---|
+| [FileUtils](/util/file-utils) | File reading and processing |
+| [ImageUtils](/util/image-utils) | Image processing |
 
 ## Others
 
-| Utility         | Purpose                                       |
-|-----------------|-----------------------------------------------|
-| ConsoleUtils    | Console output helpers                        |
-| PaginationUtils | Row numbering and reload helpers for tables   |
+| Utility | Purpose |
+|---|---|
+| [ConsoleUtils](/util/console-utils) | Console output helpers |
+| [PaginationUtils](/util/pagination-utils) | Row numbering and reload helpers for tables |
 
 ## HolderUtils and static methods
 
