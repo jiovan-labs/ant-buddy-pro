@@ -19,28 +19,28 @@ Ant Buddy Pro is **not** intended to replace Ant Design or Pro-Components, but r
 
 | Component | Problem Solved |
 |-----------|---------------|
-| [CronInput](https://jiovan-labs.github.io/ant-buddy-pro/form/CronInput) | Visual cron expression editor (graphical selection + natural language hints) |
-| [MathInput](https://jiovan-labs.github.io/ant-buddy-pro/form/MathInput) | Math formula input field (powered by MathLive, Chinese menu, LaTeX import) |
-| [IconSelect](https://jiovan-labs.github.io/ant-buddy-pro/form/IconSelect) | Icon library search + preview + select (supports Ant Design Icon) |
-| [TagInput](https://jiovan-labs.github.io/ant-buddy-pro/form/TagInput) | Tag-style batch input (deduplication, length limits, keyword warnings) |
-| [LocaleInput](https://jiovan-labs.github.io/ant-buddy-pro/form/LocaleInput) | Text input field with multi-language dropdown popup |
-| [LocaleTextarea](https://jiovan-labs.github.io/ant-buddy-pro/form/LocaleTextarea) | Multiline text input switchable between languages (via tabs) |
-| [CollapseForm](https://jiovan-labs.github.io/ant-buddy-pro/form/CollapseForm) | Collapsible form (suitable for comment reply scenarios) |
-| [AvatarUpload](https://jiovan-labs.github.io/ant-buddy-pro/form/AvatarUpload) | Displays avatar with upload and crop capability |
-| [MenuTabs](https://jiovan-labs.github.io/ant-buddy-pro/layout/MenuTabs) | Integrates Menu with Tabs (similar to Pro settings page) |
-| [NotifyBadge](https://jiovan-labs.github.io/ant-buddy-pro/field/NotifyBadge) | Badge with dropdown popup (suitable for notifications and task lists) |
-| [RemoteField](https://jiovan-labs.github.io/ant-buddy-pro/field/RemoteField) | Renders fields using remote data |
-| [DivideSelect](https://jiovan-labs.github.io/ant-buddy-pro/form/DivideSelect) | Select where label and value are displayed in separate columns |
-| [AddonInput](https://jiovan-labs.github.io/ant-buddy-pro/form/AddonInput) | Text input supporting addonBefore/addonAfter, restores early Ant Design Input addon effect |
-| [CaptchaInput](https://jiovan-labs.github.io/ant-buddy-pro/form/CaptchaInput) | Provides captcha retrieval button and verification code input (supports rich callbacks and dependent validation) |
-| [ChronoSelect](https://jiovan-labs.github.io/ant-buddy-pro/form/ChronoSelect) | Dropdown select for time units (options from Java ChronoUnit) |
-| [CipherStrength](https://jiovan-labs.github.io/ant-buddy-pro/form/CipherStrength) | Password strength meter |
-| [StretchInput](https://jiovan-labs.github.io/ant-buddy-pro/form/StretchInput) | Dynamically stretchable text input (expands on click) |
-| [ExactInput](https://jiovan-labs.github.io/ant-buddy-pro/form/ExactInput) | Text input with checkbox for exact query support |
-| [MaskInput](https://jiovan-labs.github.io/ant-buddy-pro/form/MaskInput) | Text input constrained by regular expressions |
-| [SortableList](https://jiovan-labs.github.io/ant-buddy-pro/form/SortableList) | Adds drag-to-sort capability to ProFormList |
-| [ServerTuple](https://jiovan-labs.github.io/ant-buddy-pro/form/ServerTuple) | Combo input for server host and port |
-| [ChronoTuple](https://jiovan-labs.github.io/ant-buddy-pro/form/ChronoTuple) | Duration input (number + time unit, e.g. "3 weeks") |
+| [CronInput](/form/cron-input) | Visual cron expression editor (graphical selection + natural language hints) |
+| [MathInput](/form/math-input) | Math formula input field (powered by MathLive, Chinese menu, LaTeX import) |
+| [IconSelect](/form/icon-select) | Icon library search + preview + select (supports Ant Design Icon) |
+| [TagInput](/form/tag-input) | Tag-style batch input (deduplication, length limits, keyword warnings) |
+| [LocaleInput](/form/locale-input) | Text input field with multi-language dropdown popup |
+| [LocaleTextarea](/form/locale-textarea) | Multiline text input switchable between languages (via tabs) |
+| [CollapseForm](/form/collapse-form) | Collapsible form (suitable for comment reply scenarios) |
+| [AvatarUpload](/form/avatar-upload) | Displays avatar with upload and crop capability |
+| [MenuTabs](/layout/menu-tabs) | Integrates Menu with Tabs (similar to Pro settings page) |
+| [NotifyBadge](/field/notify-badge) | Badge with dropdown popup (suitable for notifications and task lists) |
+| [RemoteField](/field/remote-field) | Renders fields using remote data |
+| [DivideSelect](/form/divide-select) | Select where label and value are displayed in separate columns |
+| [AddonInput](/form/addon-input) | Text input supporting addonBefore/addonAfter, restores early Ant Design Input addon effect |
+| [CaptchaInput](/form/captcha-input) | Provides captcha retrieval button and verification code input (supports rich callbacks and dependent validation) |
+| [ChronoSelect](/form/chrono-select) | Dropdown select for time units (options from Java ChronoUnit) |
+| [CipherStrength](/form/cipher-strength) | Password strength meter |
+| [StretchInput](/form/stretch-input) | Dynamically stretchable text input (expands on click) |
+| [ExactInput](/form/exact-input) | Text input with checkbox for exact query support |
+| [MaskInput](/form/mask-input) | Text input constrained by regular expressions |
+| [SortableList](/form/sortable-list) | Adds drag-to-sort capability to ProFormList |
+| [ServerTuple](/form/server-tuple) | Combo input for server host and port |
+| [ChronoTuple](/form/chrono-tuple) | Duration input (number + time unit, e.g. "3 weeks") |
 
 > **Design Principle**: Each component solves one specific scenario with a simple API, ready to use out of the box.
 > They coexist harmoniously with Pro-Components — ProForm provides the form skeleton; AntBuddyPro fills the cells where standard components fall short.
