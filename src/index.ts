@@ -71,6 +71,7 @@ export { SelectRender } from './render/SelectRender';
 export { TagRender, type TagRenderOptions, type TagRenderTagProps } from './render/TagRender';
 export { TooltipRender } from './render/TooltipRender';
 export { ChildUtils } from './util/ChildUtils';
+export { ColorUtils } from './util/ColorUtils';
 export { ConsoleUtils } from './util/ConsoleUtils';
 export { DatasetUtils } from './util/DatasetUtils';
 export { DesignUtils } from './util/DesignUtils';

@@ -20,6 +20,7 @@ import { DatasetUtils, HolderUtils, ModalUtils } from '@jiovan-labs/ant-buddy-pr
 
 | 工具 | 用途 |
 |---|---|
+| [ColorUtils](/util/color-utils-cn) | 把 antd Color 实例转换为 CSS 字符串，并提供 ProForm transform 工具 |
 | [DatasetUtils](/util/dataset-utils-cn) | 把请求结果转换为 `ProTable` / `ProDescriptions` 所需的数据结构 |
 | [DesignUtils](/util/design-utils-cn) | 设计令牌与主题相关工具 |
 | [FieldUtils](/util/field-utils-cn) | 表单字段相关工具 |

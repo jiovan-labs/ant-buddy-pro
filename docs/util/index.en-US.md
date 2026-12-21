@@ -20,6 +20,7 @@ import { DatasetUtils, HolderUtils, ModalUtils } from '@jiovan-labs/ant-buddy-pr
 
 | Utility | Purpose |
 |---|---|
+| [ColorUtils](/util/color-utils) | Converts antd Color instances to CSS strings and provides ProForm transform helpers |
 | [DatasetUtils](/util/dataset-utils) | Converts request results into the data shapes required by `ProTable` / `ProDescriptions` |
 | [DesignUtils](/util/design-utils) | Design token and theme helpers |
 | [FieldUtils](/util/field-utils) | Form field helpers |

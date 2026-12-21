@@ -9,6 +9,9 @@ order: 2
 
 以下是一些里程碑版本的更新轨迹：
 
+  - **v2.0.21** (2026-12-21)
+    - 增加 `util/ColorUtils`，用于将颜色实例转换为 CSS 字符串并提供 ProForm transform 工具
+
   - **v2.0.20** (2026-12-19)
     - 增加 `util/HolderUtils`，用于初始化静态方法的全局 holderRender
 
