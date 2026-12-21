@@ -232,9 +232,79 @@ export const ThumbToggle: React.ForwardRefExoticComponent<ThumbToggleProps & Rea
     ConsoleUtils.warn(count >= 0, true, 'ThumbToggle', `Prop 'count' must be equal or greater than 0`);
 
     const countFieldRef = React.useRef<CountFieldRef>(null);
-    const [checkable, setCheckable] = React.useState<boolean>(props?.checkable || false);
-    const [checked, setChecked] = React.useState<boolean>(props?.checked || props?.defaultChecked || false);
+    const [checkable, setCheckable] = React.useState<boolean>(Boolean(props?.checkable ?? false));
+    const [checked, setChecked] = React.useState<boolean>(Boolean(props?.checked ?? props?.defaultChecked ?? false));
+    const pendingRef = React.useRef<boolean>(false);
+    const prevCountRef = React.useRef<number | undefined>(props?.count);
     const fieldStyle = useFieldStyle(clazzPrefix);
+
+    // 同步受控属性：父组件异步加载数据后，内部状态需要跟随更新，否则图标状态会与数据不一致
+    React.useEffect(() => {
+        if (props?.checkable === undefined) {
+            return;
+        }
+        setCheckable(Boolean(props.checkable));
+    }, [props?.checkable]);
+
+    React.useEffect(() => {
+        if (props?.checked === undefined) {
+            return;
+        }
+        setChecked(Boolean(props.checked));
+    }, [props?.checked]);
+
+    // 同步受控计数：仅在 count 属性发生真实变化时覆盖内部计数
+    React.useEffect(() => {
+        if (!props || props.count === undefined || prevCountRef.current === props.count) {
+            prevCountRef.current = props?.count;
+            return;
+        }
+        prevCountRef.current = props.count;
+        countFieldRef.current?.setCount(props.count);
+    }, [props?.count]);
+
+    const handleToggle = async (): Promise<void> => {
+        // 防止快速连点导致的并发提交与状态错乱
+        if (pendingRef.current) {
+            return;
+        }
+        pendingRef.current = true;
+        try {
+            const prevChecked = checked;
+            const prevCount = countFieldRef.current?.getCount() ?? 0;
+            let nextCount = prevCount;
+            let submitted = true;
+            if (props?.onToggle) {
+                try {
+                    const value = await props.onToggle(prevChecked, prevCount);
+                    if (typeof value === 'number') {
+                        nextCount = Math.max(0, value);
+                        countFieldRef.current?.setCount(nextCount);
+                    } else if (value === true) {
+                        nextCount = Math.max(0, prevChecked ? prevCount - 1 : prevCount + 1);
+                        countFieldRef.current?.setCount(nextCount);
+                    } else if (value === false) {
+                        // 业务侧返回 false 表示提交失败，此时不应翻转选中状态与计数
+                        submitted = false;
+                    }
+                } catch {
+                    submitted = false;
+                }
+            } else {
+                nextCount = Math.max(0, prevChecked ? prevCount - 1 : prevCount + 1);
+                countFieldRef.current?.setCount(nextCount);
+            }
+            if (!submitted) {
+                return;
+            }
+            const nextChecked = !prevChecked;
+            setChecked(nextChecked);
+            // 显式通知，且只在用户交互成功后触发，避免挂载阶段回写业务接口
+            props?.onChange?.(nextChecked, nextCount);
+        } finally {
+            pendingRef.current = false;
+        }
+    };
 
     // noinspection JSUnusedGlobalSymbols
     React.useImperativeHandle(ref, () => ({
@@ -267,29 +337,6 @@ export const ThumbToggle: React.ForwardRefExoticComponent<ThumbToggleProps & Rea
         }
     }));
 
-    React.useEffect(() => {
-        props?.onChange?.(checked, countFieldRef.current?.getCount());
-    }, [checked, countFieldRef.current?.getCount()]);
-
-    const handleToggle = async () => {
-        if (props?.onToggle) {
-            try {
-                const value = await props.onToggle(checked, (countFieldRef.current?.getCount() ?? 0));
-                if (typeof value === 'number') {
-                    countFieldRef.current?.setCount(value);
-                } else if (value === true) {
-                    const count = checked ? ((countFieldRef.current?.getCount() ?? 1) - 1) : ((countFieldRef.current?.getCount() ?? 0) + 1);
-                    countFieldRef.current?.setCount(Math.max(0, count));
-                }
-            } catch {
-            }
-        } else {
-            const count = checked ? ((countFieldRef.current?.getCount() ?? 1) - 1) : ((countFieldRef.current?.getCount() ?? 0) + 1);
-            countFieldRef.current?.setCount(Math.max(0, count));
-        }
-        setChecked(!checked);
-    };
-
     const buildIconDom = () => {
         let icon: React.ComponentType<any> | undefined = undefined;
         switch (actionType) {
@@ -316,13 +363,15 @@ export const ThumbToggle: React.ForwardRefExoticComponent<ThumbToggleProps & Rea
     };
 
     const detectIconTooltip = () => {
+        // locale 通常为 zh-CN 这类连字符格式，而词条以 zh_CN 存储，需归一化后才能命中
+        const normalizedLocale = String(locale ?? '').replace(/-/g, '_');
         switch (actionType) {
             case 'like':
-                return props?.localeProps?.like ?? intlLocales.get([locale, 'like']) ?? intlLocales.get(['en_US', 'like']);
+                return props?.localeProps?.like ?? intlLocales.get([normalizedLocale, 'like']) ?? intlLocales.get(['en_US', 'like']);
             case 'dislike':
-                return props?.localeProps?.dislike ?? intlLocales.get([locale, 'dislike']) ?? intlLocales.get(['en_US', 'dislike']);
+                return props?.localeProps?.dislike ?? intlLocales.get([normalizedLocale, 'dislike']) ?? intlLocales.get(['en_US', 'dislike']);
             case 'favorite':
-                return props?.localeProps?.favorite ?? intlLocales.get([locale, 'favorite']) ?? intlLocales.get(['en_US', 'favorite']);
+                return props?.localeProps?.favorite ?? intlLocales.get([normalizedLocale, 'favorite']) ?? intlLocales.get(['en_US', 'favorite']);
             default:
                 return undefined;
         }

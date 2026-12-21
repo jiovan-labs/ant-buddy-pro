@@ -24,8 +24,8 @@ import { useFieldStyle } from './styles';
 
 
 export type ThumbTupleRef = {
-    getThumbLikeRef: () => React.RefObject<ThumbToggleRef | undefined>;
-    getThumbDislikeRef: () => React.RefObject<ThumbToggleRef | undefined>;
+    getThumbLikeRef: () => React.RefObject<ThumbToggleRef | null>;
+    getThumbDislikeRef: () => React.RefObject<ThumbToggleRef | null>;
 };
 
 
@@ -101,7 +101,7 @@ export const ThumbTuple: React.ForwardRefExoticComponent<ThumbTupleProps & React
 
     const omitSpaceProps = !props?.spaceProps ? {} : omit(props.spaceProps, ['size']);
     const omitLikeProps = !props?.thumbLikeProps ? {} : omit(props.thumbLikeProps, ['onChange']);
-    const omitDislikeProps = !props?.thumbLikeProps ? {} : omit(props.thumbLikeProps, ['onChange']);
+    const omitDislikeProps = !props?.thumbDislikeProps ? {} : omit(props.thumbDislikeProps, ['onChange']);
 
     return (
         <div
@@ -116,22 +116,24 @@ export const ThumbTuple: React.ForwardRefExoticComponent<ThumbTupleProps & React
                     ref={thumbLikeRef}
                     actionType='like'
                     {...omitLikeProps}
-                    onChange={async (checked) => {
+                    onChange={(checked, count) => {
+                        // 点赞与踩互斥：仅复位另一方的本地状态，不触发其 onToggle，避免重复提交业务接口
                         if (checked && thumbDislikeRef.current?.isChecked()) {
-                            await thumbDislikeRef.current?.toggleChecked();
+                            thumbDislikeRef.current?.setChecked(false);
                         }
-                        props?.thumbLikeProps?.onChange?.(thumbLikeRef.current?.isChecked(), thumbLikeRef.current?.getCount());
+                        props?.thumbLikeProps?.onChange?.(checked, count);
                     }}
                 />
                 <ThumbToggle
                     ref={thumbDislikeRef}
                     actionType='dislike'
                     {...omitDislikeProps}
-                    onChange={async (checked) => {
+                    onChange={(checked, count) => {
+                        // 点赞与踩互斥：仅复位另一方的本地状态，不触发其 onToggle，避免重复提交业务接口
                         if (checked && thumbLikeRef.current?.isChecked()) {
-                            await thumbLikeRef.current?.toggleChecked();
+                            thumbLikeRef.current?.setChecked(false);
                         }
-                        props?.thumbDislikeProps?.onChange?.(thumbDislikeRef.current?.isChecked(), thumbLikeRef.current?.getCount());
+                        props?.thumbDislikeProps?.onChange?.(checked, count);
                     }}
                 />
             </Space>
