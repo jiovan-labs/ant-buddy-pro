@@ -45,6 +45,20 @@ export type CollapseFormProps = React.PropsWithChildren<{
     clazzPrefix?: string;
 
     /**
+     * @description The CSS class name of the container div
+     * @description.zh-CN 容器 div 的 CSS 类名
+     * @description.zh-TW 容器 div 的 CSS 類名
+     */
+    containerClazz?: string;
+
+    /**
+     * @description The CSS style of the container div
+     * @description.zh-CN 容器 div 的 CSS 样式
+     * @description.zh-TW 容器 div 的 CSS 樣式
+     */
+    containerStyle?: React.CSSProperties;
+
+    /**
      * @description Whether to change the cursor automatically
      * @description.zh-CN 是否自动改变鼠标指针样式
      * @description.zh-TW 是否自动改变鼠标指针样式
@@ -280,7 +294,10 @@ export const CollapseForm: React.ForwardRefExoticComponent<CollapseFormProps & R
     };
 
     return (
-        <div className={classnames(clazzPrefix, fieldStyle.hashId)}>
+        <div
+            className={classnames(clazzPrefix, fieldStyle.hashId, props?.containerClazz)}
+            style={props?.containerStyle}
+        >
             {buildEntryDom()}
             <div
                 className={classnames(`${clazzPrefix}-content`, (!formOpen ? undefined : `${clazzPrefix}-content-open`), props?.formContentClazz)}

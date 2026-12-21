@@ -25,6 +25,8 @@ import { CollapseForm } from '@jiovan-labs/ant-buddy-pro';
 | 属性             | 说明                                 | 类型                                                       | 默认值                |
 |------------------|--------------------------------------|------------------------------------------------------------|-----------------------|
 | clazzPrefix      | 组件的 CSS 类名前缀                  | `string`                                                   | `'abp-collapse-form'` |
+| containerClazz   | 容器 div 的 CSS 类名                 | `string`                                                   | -                     |
+| containerStyle   | 容器 div 的 CSS 样式                 | `React.CSSProperties`                                      | -                     |
 | autoEntryCursor  | 是否自动改变鼠标指针样式             | `boolean`                                                  | -                     |
 | closedEntry      | 表单关闭时的入口节点                 | `React.ReactNode \| (() => React.ReactNode \| undefined)`  | -                     |
 | closedEntryClazz | 表单关闭时的入口节点 div 的 CSS 类名 | `string`                                                   | -                     |

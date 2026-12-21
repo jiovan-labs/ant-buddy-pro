@@ -25,6 +25,8 @@ import { CollapseForm } from '@jiovan-labs/ant-buddy-pro';
 | Property         | Description                                                  | Type                                                       | Default               |
 |------------------|--------------------------------------------------------------|------------------------------------------------------------|-----------------------|
 | clazzPrefix      | The CSS class prefix of the component                        | `string`                                                   | `'abp-collapse-form'` |
+| containerClazz   | The CSS class name of the container div                      | `string`                                                   | -                     |
+| containerStyle   | The CSS style of the container div                           | `React.CSSProperties`                                      | -                     |
 | autoEntryCursor  | Whether to change the cursor automatically                   | `boolean`                                                  | -                     |
 | closedEntry      | The entry element when form closed                           | `React.ReactNode \| (() => React.ReactNode \| undefined)`  | -                     |
 | closedEntryClazz | The CSS class name of the entry element div when form closed | `string`                                                   | -                     |
