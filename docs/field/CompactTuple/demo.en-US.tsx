@@ -117,7 +117,7 @@ export default () => {
                     <Col span={12}>
                         <CompactTuple
                             field={(
-                                <ProFormDependency name={['identityStart', 'identityInfinite']} shouldUpdate={true}>
+                                <ProFormDependency<{ identityStart?: string; identityInfinite?: boolean }> name={['identityStart', 'identityInfinite']} shouldUpdate={true}>
                                     {({ identityStart, identityInfinite }) => {
                                         return (
                                             <ProFormDatePicker

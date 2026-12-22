@@ -371,7 +371,7 @@ export const LocaleTextarea: React.FC<LocaleTextareaProps> = (props?: LocaleText
                             if (rawName) {
                                 form?.setFieldValue(`${rawName}[${tag}]`, event.target.value);
                             }
-                            omitFieldProps.onChange?.(event);
+                            (omitFieldProps.onChange as ((event: any) => void) | undefined)?.(event);
                         }}
                         {...pureRestFieldProps}
                     />

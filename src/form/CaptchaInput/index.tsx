@@ -323,7 +323,7 @@ const CaptchaInputField: React.ForwardRefExoticComponent<CaptchaInputProps & Rea
             <Input
                 className={classnames(clazzPrefix, props?.className)}
                 value={props?.initialValue ?? props?.value ?? props?.fieldProps?.value}
-                onChange={props?.onChange ?? props?.fieldProps?.onChange}
+                onChange={(props?.onChange ?? props?.fieldProps?.onChange) as React.ChangeEventHandler<HTMLInputElement> | undefined}
                 {...omitFieldProps}
             />
             <Button

@@ -9,6 +9,9 @@ order: 2
 
 以下是一些裏程碑版本的更新軌跡：
 
+  - **v2.1.0** (2026-12-22)
+    - 將 `@ant-design/pro-components` 從 `^3.1.16-2` 調整為 `^3.0.0`，並適配 `CaptchaInput`、`CollapseForm`、`DivideSelect`、`IconSelect`、`LocaleInput`、`LocaleTextarea` 與 `ServerTuple` 的 v3 型別變更
+
   - **v2.0.21** (2026-12-21)
     - 增加 `util/ColorUtils`，用於將顏色實例轉換為 CSS 字串並提供 ProForm transform 工具
 

@@ -160,7 +160,7 @@ export const ServerTuple: React.FC<ServerTupleProps> = (props?: ServerTupleProps
                 placeholder={hostProps.placeholder ?? intlLocales.get([locale, 'serverHost']) ?? intlLocales.get(['en_US', 'serverHost'])}
                 fieldProps={{
                     ...omitFieldProps,
-                }}
+                } as MaskInputProps['fieldProps']}
                 pattern={hostProps.pattern ?? /^[a-zA-Z0-9-_.:]+$/}
                 proField={proField}
                 {...omitProps}

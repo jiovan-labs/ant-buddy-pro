@@ -9,6 +9,9 @@ order: 2
 
 以下是一些里程碑版本的更新轨迹：
 
+  - **v2.1.0** (2026-12-22)
+    - 将 `@ant-design/pro-components` 从 `^3.1.16-2` 调整为 `^3.0.0`，并适配 `CaptchaInput`、`CollapseForm`、`DivideSelect`、`IconSelect`、`LocaleInput`、`LocaleTextarea` 和 `ServerTuple` 的 v3 类型变更
+
   - **v2.0.21** (2026-12-21)
     - 增加 `util/ColorUtils`，用于将颜色实例转换为 CSS 字符串并提供 ProForm transform 工具
 

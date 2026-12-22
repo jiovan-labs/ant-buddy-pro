@@ -264,13 +264,13 @@ export const CollapseForm: React.ForwardRefExoticComponent<CollapseFormProps & R
                 <ProForm
                     formRef={formRef}
                     name={props?.formProps?.name ?? `abp-collapse-form-${fieldId}`}
-                    {...omitFromProps}
                     onFinish={async (params) => {
                         if (closeOnFinish) {
                             setFormOpen(false);
                         }
                         await props?.formProps?.onFinish?.(params);
                     }}
+                    {...(omitFromProps as Omit<ProFormProps, 'formRef' | 'name' | 'onFinish'>)}
                 >
                     {!props?.formContent ? props?.children : ((typeof props?.formContent === 'function') ? props.formContent() : props.formContent)}
                 </ProForm>
@@ -280,7 +280,7 @@ export const CollapseForm: React.ForwardRefExoticComponent<CollapseFormProps & R
             <Form
                 form={form}
                 name={props?.formProps?.name ?? `abp-collapse-form-${fieldId}`}
-                {...omitFromProps}
+                {...(omitFromProps as Omit<FormProps, 'form' | 'name' | 'onFinish'>)}
                 onFinish={async (params) => {
                     if (closeOnFinish) {
                         setFormOpen(false);

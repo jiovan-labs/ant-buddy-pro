@@ -9,6 +9,9 @@ order: 2
 
 Here are some milestone versions of the changelog:
 
+  - **v2.1.0** (2026-12-22)
+    - Change `@ant-design/pro-components` from `^3.1.16-2` to `^3.0.0`, and adapt to v3 type changes in `CaptchaInput`, `CollapseForm`, `DivideSelect`, `IconSelect`, `LocaleInput`, `LocaleTextarea` and `ServerTuple`
+
   - **v2.0.21** (2026-12-21)
     - Add `util/ColorUtils`, to normalize color instances into CSS strings and provide ProForm transform helpers
 

@@ -380,7 +380,7 @@ export const LocaleInput: React.FC<LocaleInputProps> = (props?: LocaleInputProps
                         }}
                         proField={proField}
                         proFieldProps={{
-                            render: (dom: React.ReactNode) => props?.proFieldProps?.render(dom) ?? (!multilingual ? dom : renderEntryReadonly(dom)),
+                            render: (dom: React.ReactNode, fieldProps: any, jsxDom: React.ReactElement) => props?.proFieldProps?.render?.(dom, fieldProps, jsxDom) ?? (!multilingual ? dom : renderEntryReadonly(dom)),
                             ...(!props?.proFieldProps ? {} : omit(props.proFieldProps, ['render']))
                         }}
                         {...restProps}

@@ -170,7 +170,7 @@ export const DivideSelect: React.FC<DivideSelectProps> = (props?: DivideSelectPr
 
     // 注意：hooks 不能被包在条件分支中，否则条件切换时会触发 "Rendered fewer hooks than expected"
     const { run } = useDebounceFn((params?: Record<string, any>) => {
-        return !props?.request ? Promise.resolve(undefined) : props.request(params, undefined);
+        return !props?.request ? Promise.resolve(undefined) : props.request(params ?? {}, {});
     }, props?.debounceTime ?? 0);
 
     React.useEffect(() => {
