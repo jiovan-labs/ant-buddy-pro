@@ -9,6 +9,9 @@ order: 2
 
 以下是一些里程碑版本的更新轨迹：
 
+  - **v2.2.0** (2026-12-25)
+    - 增加 `editor/JsonEditor`，基于 CodeMirror 6 的 JSON 代码编辑器，提供本地化语法校验提示
+
   - **v2.1.0** (2026-12-22)
     - 将 `@ant-design/pro-components` 从 `^3.1.16-2` 调整为 `^3.0.0`，并适配 `CaptchaInput`、`CollapseForm`、`DivideSelect`、`IconSelect`、`LocaleInput`、`LocaleTextarea` 和 `ServerTuple` 的 v3 类型变更
 

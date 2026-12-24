@@ -15,6 +15,7 @@
  */
 
 
+export { JsonEditor, type JsonEditorProps } from './editor/JsonEditor';
 export { AvatarStamp, type AvatarStampProps } from './field/AvatarStamp';
 export { BadgeRibbon, type BadgeRibbonProps } from './field/BadgeRibbon';
 export { CommentCard, type CommentCardProps } from './field/CommentCard';

@@ -1,7 +1,7 @@
 ---
 nav:
   title: 工具
-  order: 6
+  order: 7
 title: 工具總覽
 toc: false
 ---

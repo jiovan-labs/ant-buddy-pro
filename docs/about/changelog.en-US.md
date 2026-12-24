@@ -9,6 +9,9 @@ order: 2
 
 Here are some milestone versions of the changelog:
 
+  - **v2.2.0** (2026-12-25)
+    - Add `editor/JsonEditor`, a JSON code editor based on CodeMirror 6 with localized lint diagnostics
+
   - **v2.1.0** (2026-12-22)
     - Change `@ant-design/pro-components` from `^3.1.16-2` to `^3.0.0`, and adapt to v3 type changes in `CaptchaInput`, `CollapseForm`, `DivideSelect`, `IconSelect`, `LocaleInput`, `LocaleTextarea` and `ServerTuple`
 

@@ -38,6 +38,7 @@ Ant Buddy Pro **不是**要替代 Ant Design 或 Pro-Components，而是在它�
 |------|-----------|
 | [CronInput](https://jiovan-labs.github.io/ant-buddy-pro/form/CronInput) | 定时任务表达式可视化编辑（图形选择 + 自然语言提示） |
 | [MathInput](https://jiovan-labs.github.io/ant-buddy-pro/form/MathInput) | 数学公式录入框（基于 MathLive，中文菜单、LaTeX 导入） |
+| [JsonEditor](https://jiovan-labs.github.io/ant-buddy-pro/editor/JsonEditor) | JSON 代码编辑器（基于 CodeMirror 6，语法高亮、折叠及本地化的语法校验提示） |
 | [IconSelect](https://jiovan-labs.github.io/ant-buddy-pro/form/IconSelect) | 图标库搜索 + 预览 + 选择（支持 Ant Design Icon） |
 | [TagInput](https://jiovan-labs.github.io/ant-buddy-pro/form/TagInput) | 标签式批量输入（去重、长度限制、关键词警告） |
 | [LocaleInput](https://jiovan-labs.github.io/ant-buddy-pro/form/LocaleInput) | 含多语言下拉框的文本输入字段 |

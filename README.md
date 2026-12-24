@@ -38,6 +38,7 @@ Ant Buddy Pro is **not** intended to replace Ant Design or Pro-Components, but r
 |-----------|---------------|
 | [CronInput](https://jiovan-labs.github.io/ant-buddy-pro/form/CronInput) | Visual cron expression editor (graphical selection + natural language hints) |
 | [MathInput](https://jiovan-labs.github.io/ant-buddy-pro/form/MathInput) | Math formula input field (powered by MathLive, Chinese menu, LaTeX import) |
+| [JsonEditor](https://jiovan-labs.github.io/ant-buddy-pro/editor/JsonEditor) | JSON code editor (powered by CodeMirror 6, syntax highlighting, folding and localized lint diagnostics) |
 | [IconSelect](https://jiovan-labs.github.io/ant-buddy-pro/form/IconSelect) | Icon library search + preview + select (supports Ant Design Icon) |
 | [TagInput](https://jiovan-labs.github.io/ant-buddy-pro/form/TagInput) | Tag-style batch input (deduplication, length limits, keyword warnings) |
 | [LocaleInput](https://jiovan-labs.github.io/ant-buddy-pro/form/LocaleInput) | Text input field with multi-language dropdown popup |

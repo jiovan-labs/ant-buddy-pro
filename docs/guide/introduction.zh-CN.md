@@ -47,3 +47,7 @@ import { FooBar } from '@jiovan-labs/ant-buddy-pro';
 ```
 
 即可开始使用 `ant-buddy-pro` 组件编写您的程序。✌️
+
+### 版本更新
+
+更多关于版本与发布信息，请访问本项目的 npm 包主页：[@jiovan-labs/ant-buddy-pro](https://www.npmjs.com/package/@jiovan-labs/ant-buddy-pro)。

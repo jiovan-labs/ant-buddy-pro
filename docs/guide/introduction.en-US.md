@@ -47,3 +47,7 @@ import { FooBar } from '@jiovan-labs/ant-buddy-pro';
 ```
 
 Enjoy your coding journey with `ant-buddy-pro`. ✌️
+
+### Version Upgrade
+
+For more version and release information, visit the npm package page: [@jiovan-labs/ant-buddy-pro](https://www.npmjs.com/package/@jiovan-labs/ant-buddy-pro).

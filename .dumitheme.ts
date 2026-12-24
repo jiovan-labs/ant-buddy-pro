@@ -51,6 +51,10 @@ export default defineThemeConfig({
                 link: '/layout',
             },
             {
+                title: 'Editor',
+                link: '/editor',
+            },
+            {
                 title: 'Render',
                 link: '/render',
             },
@@ -81,6 +85,10 @@ export default defineThemeConfig({
                 link: '/layout-cn',
             },
             {
+                title: '编辑器',
+                link: '/editor-cn',
+            },
+            {
                 title: '渲染',
                 link: '/render-cn',
             },
@@ -109,6 +117,10 @@ export default defineThemeConfig({
             {
                 title: '布局',
                 link: '/layout-tw',
+            },
+            {
+                title: '編輯器',
+                link: '/editor-tw',
             },
             {
                 title: '渲染',

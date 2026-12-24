@@ -21,6 +21,7 @@ Ant Buddy Pro is **not** intended to replace Ant Design or Pro-Components, but r
 |-----------|---------------|
 | [CronInput](/form/cron-input) | Visual cron expression editor (graphical selection + natural language hints) |
 | [MathInput](/form/math-input) | Math formula input field (powered by MathLive, Chinese menu, LaTeX import) |
+| [JsonEditor](/editor/json-editor) | JSON code editor (powered by CodeMirror 6, syntax highlighting, folding and localized lint diagnostics) |
 | [IconSelect](/form/icon-select) | Icon library search + preview + select (supports Ant Design Icon) |
 | [TagInput](/form/tag-input) | Tag-style batch input (deduplication, length limits, keyword warnings) |
 | [LocaleInput](/form/locale-input) | Text input field with multi-language dropdown popup |
