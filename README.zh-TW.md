@@ -78,9 +78,10 @@ import { FooBar } from '@jiovan-labs/ant-buddy-pro';
 
 願您在 `ant-buddy-pro` 的陪伴下編碼愉快 ✌️
 
-## 文件
+## 文檔
 
-- GitHub Pages：[https://jiovan-labs.github.io/ant-buddy-pro](https://jiovan-labs.github.io/ant-buddy-pro)
+- GitHub：[https://jiovan-labs.github.io/ant-buddy-pro](https://jiovan-labs.github.io/ant-buddy-pro)
+- NPM：[https://www.npmjs.com/package/@jiovan-labs/ant-buddy-pro](https://www.npmjs.com/package/@jiovan-labs/ant-buddy-pro)
 
 ## 開源授權
 

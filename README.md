@@ -80,7 +80,8 @@ Enjoy your coding journey with `ant-buddy-pro` ✌️
 
 ## Document
 
-- GitHub pages: [https://jiovan-labs.github.io/ant-buddy-pro](https://jiovan-labs.github.io/ant-buddy-pro)
+- GitHub: [https://jiovan-labs.github.io/ant-buddy-pro](https://jiovan-labs.github.io/ant-buddy-pro)
+- NPM: [https://www.npmjs.com/package/@jiovan-labs/ant-buddy-pro](https://www.npmjs.com/package/@jiovan-labs/ant-buddy-pro)
 
 ## License
 
