@@ -98,7 +98,7 @@ export type IntlLocaleProps = {
 };
 
 
-export type ChronoSelectProps = Omit<ProFormSelectProps, 'children'> & {
+export type ChronoSelectProps<ValueType = any> = Omit<ProFormSelectProps<ValueType>, 'children'> & {
     /**
      * @description The CSS class prefix of the component
      * @description.zh-CN 组件的 CSS 类名前缀

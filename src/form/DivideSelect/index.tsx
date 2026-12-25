@@ -29,7 +29,7 @@ import { useFieldStyle } from './styles';
 export type DividePresetStyle = WithFalse<'before-prior' | 'after-prior'>;
 
 
-export type DivideSelectProps = Omit<ProFormSelectProps, 'children'> & {
+export type DivideSelectProps<ValueType = any> = Omit<ProFormSelectProps<ValueType>, 'children'> & {
     /**
      * @description The CSS class prefix of the component
      * @description.zh-CN 组件的 CSS 类名前缀
