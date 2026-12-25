@@ -34,6 +34,25 @@ If the expression is consumed by a parser that does not support `?`, e.g. Linux 
 
 Once disabled: the day/week panels no longer render "Blank", and expressions containing `?` fail validation (including existing data with `?`).
 
+## Quartz mode
+
+Java Quartz `CronExpression` requires **exactly one** of the day-of-month and day-of-week fields to be `?` (a `*` counts as "specified", so `0 10 0 * * *` is rejected with `Support for specifying both a day-of-week AND a day-of-month parameter is not implemented`). Quartz also requires a seconds field (6 or 7 fields).
+
+Set `expressionType='quartz'` to enforce these rules:
+
+```tsx | pure
+<CronInput expressionType='quartz' />
+```
+
+In Quartz mode:
+
+- `showSecond` and `showBlank` are forced to `true` (the "Second" tab and the `?` option are always present, regardless of the values passed in).
+- Validation requires exactly one `?` in day/week: `0 10 0 * * *` is invalid, while `0 10 0 ? * *` and `0 10 0 * * ?` are valid.
+- The day/week panels auto-link: picking a concrete day value (including `*` or ranges/steps) sets week to `?` and vice versa; setting one side to `?` while the other is also `?` (or empty) sets the other side to `*`.
+- `showYear` is not forced; enable it to produce a 7-field Quartz expression.
+
+The default `'standard'` mode keeps the existing behavior unchanged.
+
 ## Properties
 
 | Property            | Description                                                       | Type                                                                | Default                  |
@@ -44,9 +63,10 @@ Once disabled: the day/week panels no longer render "Blank", and expressions con
 | showSecond          | Whether the second field takes part in the expression             | `boolean`                                                           | `false`                  |
 | showYear            | Whether the year field takes part in the expression               | `boolean`                                                           | `false`                  |
 | showBlank           | Whether the blank option (`?`) is available in day/week           | `boolean`                                                           | `true`                   |
-| defaultOpen         | Whether the dropdown div is default open or not                   | `boolean`                                                           | -                        |
 | monthAlias          | Whether to use the semantic alias (e.g. `JAN`) in the month field | `boolean`                                                           | `false`                  |
 | weekAlias           | Whether to use the semantic alias (e.g. `MON`) in the week field  | `boolean`                                                           | `true`                   |
+| defaultOpen         | Whether the dropdown div is default open or not                   | `boolean`                                                           | -                        |
+| expressionType      | Expression type: `'quartz'` enforces a 6/7-field Quartz expression with exactly one `?` in day/week; `'standard'` keeps standard cron behavior | `'quartz' \| 'standard'`                                         | `'standard'`             |
 | echoValidateError   | Whether to echo the validation error to console or not            | `boolean`                                                           | -                        |
 | triggerProps        | The properties of the dropdown div                                | `Omit<TriggerProps, 'popup' \| 'popupVisible' \| 'children'>`       | -                        |
 | tabsProps           | The properties of the tabs                                        | `CronTabProps`                                                      | -                        |

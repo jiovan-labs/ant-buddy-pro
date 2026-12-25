@@ -34,6 +34,25 @@ import { CronInput } from '@jiovan-labs/ant-buddy-pro';
 
 关闭后：天/周面板不再渲染「不指定」，校验也会拒绝含 `?` 的表达式（历史数据里的 `?` 会表现为校验失败）。
 
+## Quartz 模式
+
+Java Quartz 的 `CronExpression` 要求**天**与**周**两个字段必须恰好有一个为 `?`（`*` 也算「已指定」，因此 `0 10 0 * * *` 会报 `Support for specifying both a day-of-week AND a day-of-month parameter is not implemented`），且表达式必须包含秒字段（6 或 7 段）。
+
+设置 `expressionType='quartz'` 即可按该规则生成与校验：
+
+```tsx | pure
+<CronInput expressionType='quartz' />
+```
+
+Quartz 模式下：
+
+- `showSecond`、`showBlank` 强制为 `true`（始终显示「秒」标签页和「不指定」选项，忽略外部传入值）。
+- 校验要求天/周恰好一个 `?`：`0 10 0 * * *` 不通过，`0 10 0 ? * *` 与 `0 10 0 * * ?` 通过。
+- 天/周面板自动联动：选择某侧的具体值（含 `*`、`L`/`W`、区间、步进等）时另一侧自动置 `?`；将某侧改为 `?` 且另一侧也为 `?` 或为空时，另一侧自动补为 `*`。
+- `showYear` 不强制，需要 7 段 Quartz 表达式时自行开启。
+
+默认 `'standard'` 保持原有行为不变。
+
 ## 组件属性
 
 | 属性                | 说明                               | 类型                                                                | 默认值                   |
@@ -44,9 +63,10 @@ import { CronInput } from '@jiovan-labs/ant-buddy-pro';
 | showSecond          | 秒字段是否参与表达式               | `boolean`                                                           | `false`                  |
 | showYear            | 年字段是否参与表达式               | `boolean`                                                           | `false`                  |
 | showBlank           | 天/周字段是否允许使用「不指定」    | `boolean`                                                           | `true`                   |
-| defaultOpen         | 是否默认展开弹出层                 | `boolean`                                                           | -                        |
 | monthAlias          | 月字段是否使用语义别名（如 `JAN`） | `boolean`                                                           | `false`                  |
 | weekAlias           | 周字段是否使用语义别名（如 `MON`） | `boolean`                                                           | `true`                   |
+| defaultOpen         | 是否默认展开弹出层                 | `boolean`                                                           | -                        |
+| expressionType      | 表达式类型：`'quartz'` 强制 6/7 段 Quartz 表达式且日/周恰好一个 `?`；`'standard'` 保持标准 cron 行为 | `'quartz' \| 'standard'`                                     | `'standard'`             |
 | echoValidateError   | 是否回显验证错误到控制台           | `boolean`                                                           | -                        |
 | triggerProps        | 弹出层的属性                       | `Omit<TriggerProps, 'popup' \| 'popupVisible' \| 'children'>`       | -                        |
 | tabsProps           | 标签页的属性                       | `CronTabProps`                                                      | -                        |

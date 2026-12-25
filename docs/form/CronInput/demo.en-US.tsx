@@ -25,6 +25,7 @@ export default () => {
     // noinspection DuplicatedCode
     const [messageInvoker, messageContext] = messageApi.useMessage();
     const [tabPos, setTabPos] = React.useState<'top' | 'bottom'>('top');
+    const [expressionType, setExpressionType] = React.useState<'quartz' | 'standard'>('standard');
     const [showSecond, setShowSecond] = React.useState(false);
     const [showYear, setShowYear] = React.useState(false);
     const [showBlank, setShowBlank] = React.useState(true);
@@ -59,13 +60,29 @@ export default () => {
                         { label: 'Bottom', value: 'bottom' },
                     ]}
                 />
+                <ProFormRadio.Group
+                    label='Expression Type'
+                    radioType='button'
+                    fieldProps={{
+                        value: expressionType,
+                        buttonStyle: 'solid',
+                        onChange: (event: any) => {
+                            setExpressionType(event.target?.value);
+                        }
+                    }}
+                    options={[
+                        { label: 'Standard', value: 'standard' },
+                        { label: 'Quartz', value: 'quartz' },
+                    ]}
+                />
                 <ProForm.Group>
                     <ProFormSwitch
                         label='Show Second'
                         checkedChildren='True'
                         unCheckedChildren='False'
                         fieldProps={{
-                            checked: showSecond,
+                            checked: expressionType === 'quartz' ? true : showSecond,
+                            disabled: expressionType === 'quartz',
                             onChange: setShowSecond,
                         }}
                     />
@@ -83,7 +100,8 @@ export default () => {
                         checkedChildren='Yes'
                         unCheckedChildren='No'
                         fieldProps={{
-                            checked: showBlank,
+                            checked: expressionType === 'quartz' ? true : showBlank,
+                            disabled: expressionType === 'quartz',
                             onChange: setShowBlank,
                         }}
                     />
@@ -174,6 +192,7 @@ export default () => {
                     name='foobar'
                     label='Demo field'
                     placeholder='Please input this field'
+                    expressionType={expressionType}
                     showSecond={showSecond}
                     showYear={showYear}
                     showBlank={showBlank}

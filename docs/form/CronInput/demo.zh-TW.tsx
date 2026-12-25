@@ -25,6 +25,7 @@ export default () => {
     // noinspection DuplicatedCode
     const [messageInvoker, messageContext] = messageApi.useMessage();
     const [tabPos, setTabPos] = React.useState<'top' | 'bottom'>('top');
+    const [expressionType, setExpressionType] = React.useState<'quartz' | 'standard'>('standard');
     const [showSecond, setShowSecond] = React.useState(false);
     const [showYear, setShowYear] = React.useState(false);
     const [showBlank, setShowBlank] = React.useState(true);
@@ -59,13 +60,29 @@ export default () => {
                         { label: '下', value: 'bottom' },
                     ]}
                 />
+                <ProFormRadio.Group
+                    label='表達式類型'
+                    radioType='button'
+                    fieldProps={{
+                        value: expressionType,
+                        buttonStyle: 'solid',
+                        onChange: (event: any) => {
+                            setExpressionType(event.target?.value);
+                        }
+                    }}
+                    options={[
+                        { label: 'Standard', value: 'standard' },
+                        { label: 'Quartz', value: 'quartz' },
+                    ]}
+                />
                 <ProForm.Group>
                     <ProFormSwitch
                         label='顯示秒'
                         checkedChildren='是'
                         unCheckedChildren='否'
                         fieldProps={{
-                            checked: showSecond,
+                            checked: expressionType === 'quartz' ? true : showSecond,
+                            disabled: expressionType === 'quartz',
                             onChange: setShowSecond,
                         }}
                     />
@@ -83,7 +100,8 @@ export default () => {
                         checkedChildren='是'
                         unCheckedChildren='否'
                         fieldProps={{
-                            checked: showBlank,
+                            checked: expressionType === 'quartz' ? true : showBlank,
+                            disabled: expressionType === 'quartz',
                             onChange: setShowBlank,
                         }}
                     />
@@ -174,6 +192,7 @@ export default () => {
                     name='foobar'
                     label='示例字段'
                     placeholder='請輸入此項'
+                    expressionType={expressionType}
                     showSecond={showSecond}
                     showYear={showYear}
                     showBlank={showBlank}

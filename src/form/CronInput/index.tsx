@@ -47,6 +47,9 @@ import { intlLocales } from './locales';
 import { useFieldStyle } from './styles';
 
 
+export type CronExpressionType = 'quartz' | 'standard';
+
+
 export type CronInputRef = {
     isShowSecond: () => boolean;
     isShowYear: () => boolean;
@@ -186,6 +189,14 @@ export type CronInputProps = Omit<AddonInputProps, 'clazzPrefix' | 'addonBefore'
      * @description.zh-TW 是否默認展開彈出層
      */
     defaultOpen?: boolean;
+
+    /**
+     * @description The cron expression type: 'quartz' enforces a 6/7-field Quartz expression with exactly one `?` in day-of-month / day-of-week; 'standard' keeps the standard cron behavior
+     * @description.zh-CN 表达式类型：'quartz' 强制 6/7 段 Quartz 表达式，且日/周字段必须恰好有一个 `?`；'standard' 保持标准 cron 行为
+     * @description.zh-TW 表達式類型：'quartz' 強制 6/7 段 Quartz 表達式，且日/周字段必須恰好有一個 `?`；'standard' 保持標準 cron 行為
+     * @default 'standard'
+     */
+    expressionType?: CronExpressionType;
 
     /**
      * @description Whether to echo the validation error to console or not
@@ -334,7 +345,12 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         validateRule = true,
         proField = true,
         locale = intlType.locale,
+        expressionType = 'standard',
     } = props ?? {};
+
+    const isQuartz = expressionType === 'quartz';
+    const effectiveShowSecond = isQuartz ? true : showSecond;
+    const effectiveShowBlank = isQuartz ? true : showBlank;
 
     const [messageInvoker, messageContext] = messageApi.useMessage();
     const [fieldId] = React.useState<string>(NanoidUtils.getPopularId());
@@ -346,7 +362,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
     // noinspection JSUnusedGlobalSymbols
     React.useImperativeHandle(ref, () => ({
         isShowSecond: (): boolean => {
-            return showSecond;
+            return effectiveShowSecond;
         },
         isShowYear: (): boolean => {
             return showYear;
@@ -406,10 +422,12 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
 
     const validateOptions = {
         override: {
-            useSeconds: showSecond,
+            useSeconds: effectiveShowSecond,
             useYears: showYear,
             useAliases: true,
-            useBlankDay: showBlank,
+            useBlankDay: effectiveShowBlank,
+            mustHaveBlankDayField: isQuartz,
+            allowOnlyOneBlankDayField: isQuartz,
             useLastDayOfMonth: true,
             useNearestWeekday: true,
             useLastDayOfWeek: true,
@@ -432,7 +450,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         }
         assignSubExpresses(validate.getValue() as CronData);
         setDraftExpress(undefined);
-    }, [baseValue]);
+    }, [baseValue, isQuartz, effectiveShowSecond, effectiveShowBlank, showYear]);
 
     // noinspection DuplicatedCode
     const entryImmutable = editContext.mode === 'read' || props?.proFieldProps?.mode === 'read' || props?.fieldProps?.readOnly || props?.proFieldProps?.readonly || props?.disabled || props?.fieldProps?.disabled;
@@ -520,17 +538,42 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         if (entryImmutable) {
             return;
         }
+        const subSetters = [setSecondExpress, setMinuteExpress, setHourExpress, setDayExpress, setMonthExpress, setWeekExpress, setYearExpress];
+        const setterIndex = subSetters.indexOf(setter);
+
+        // Quartz 模式下日/周字段必须恰好有一个 `?`，编辑一侧时自动联动另一侧
+        let linkedSetter: React.Dispatch<React.SetStateAction<string | undefined>> | undefined;
+        let linkedIndex = -1;
+        let linkedValue: string | undefined;
+        if (isQuartz && (setter === setDayExpress || setter === setWeekExpress)) {
+            const isDay = setter === setDayExpress;
+            linkedSetter = isDay ? setWeekExpress : setDayExpress;
+            linkedIndex = isDay ? 5 : 3;
+            const otherValue = isDay ? weekExpress : dayExpress;
+            if (!!value && value !== '?') {
+                linkedValue = '?';
+            } else if (value === '?' && (!otherValue || otherValue === '?')) {
+                linkedValue = '*';
+            }
+        }
+
         setter(value);
         callback?.(value);
+        if (linkedSetter && linkedValue !== undefined) {
+            linkedSetter(linkedValue);
+        }
+
         if (allowOkEcho) {
             setDraftExpress(value ?? '__dirty__');
             return;
         }
         // 用最新值替换对应位再提交，避免依赖 state 异步更新
         const nextExpresses = [...outcomeExpresses];
-        const setterIndex = [setSecondExpress, setMinuteExpress, setHourExpress, setDayExpress, setMonthExpress, setWeekExpress, setYearExpress].indexOf(setter);
         if (setterIndex >= 0) {
             nextExpresses[setterIndex] = value;
+        }
+        if (linkedIndex >= 0 && linkedValue !== undefined) {
+            nextExpresses[linkedIndex] = linkedValue;
         }
         const outcome = StringUtils.join(nextExpresses, ' ', (item: any) => !!item);
         if (outcome) {
@@ -554,7 +597,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
         if (proField) {
             const restProps = !props ? {} : omit(props, [
                 'fieldProps', 'proFieldProps', 'rules',
-                'clazzPrefix', 'addon', 'addonPos',
+                'clazzPrefix', 'expressionType', 'addon', 'addonPos',
                 'showSecond', 'showYear', 'monthAlias', 'weekAlias',
                 'allowOkEcho',
                 'defaultOpen',
@@ -700,7 +743,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
                         value={dayExpress}
                         onChange={(value?: string) => handleSubChange(setDayExpress, value, props?.dayPanelProps?.onChange)}
                         locale={props?.dayPanelProps?.locale ?? props?.locale}
-                        showBlank={showBlank}
+                        showBlank={effectiveShowBlank}
                         {...(!props?.dayPanelProps ? {} : omit(props.dayPanelProps, ['value', 'onChange', 'locale', 'showBlank']))}
                     />
                 )
@@ -731,13 +774,13 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
                         onChange={(value?: string) => handleSubChange(setWeekExpress, value, props?.weekPanelProps?.onChange)}
                         locale={props?.weekPanelProps?.locale ?? props?.locale}
                         alias={weekAlias}
-                        showBlank={showBlank}
+                        showBlank={effectiveShowBlank}
                         {...(!props?.weekPanelProps ? {} : omit(props.weekPanelProps, ['value', 'onChange', 'locale', 'alias', 'showBlank']))}
                     />
                 )
             }
         ];
-        if (showSecond) {
+        if (effectiveShowSecond) {
             tabItems.unshift({
                 key: 'second',
                 label: props?.localeProps?.second ?? intlLocales.get([locale, 'second']) ?? intlLocales.get(['en_US', 'second']),
