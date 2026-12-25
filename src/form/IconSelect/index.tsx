@@ -741,7 +741,7 @@ export const IconSelect: React.FC<IconSelectProps> = (props?: IconSelectProps) =
                             {props?.tabsProps?.tabBarExtraContent}
                         </>
                     )}
-                    presetStyle={props?.tabsProps?.presetStyle ?? 'padding-0'}
+                    presetStyle={props?.tabsProps?.presetStyle ?? false}
                     {...(!props?.tabsProps ? {} : omit(props.tabsProps, ['className', 'tabBarExtraContent', 'presetStyle']))}
                 />
             </div>

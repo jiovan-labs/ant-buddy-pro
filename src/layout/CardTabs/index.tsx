@@ -21,7 +21,7 @@ import { type SizeType } from 'antd/es/config-provider/SizeContext';
 import { type TabPlacement as RcTabPlacement } from 'antd/es/tabs';
 import { omit } from '@rc-component/util';
 import classnames from 'classnames';
-import { type WithFalse, type PaddingSpaceType } from '@/type/declaration';
+import { type PaddingSpaceType } from '@/type/declaration';
 import { useFieldStyle } from './styles';
 
 
@@ -106,9 +106,9 @@ export type CardTabsProps = Omit<TabsProps, 'size' | 'tabPlacement'> & {
      * @description The preset style of the component
      * @description.zh-CN 预设样式
      * @description.zh-TW 預設樣式
-     * @default 'padding-md'
+     * @default false
      */
-    presetStyle?: WithFalse<PaddingSpaceType>;
+    presetStyle?: PaddingSpaceType;
 };
 
 
@@ -130,7 +130,7 @@ export const CardTabs: React.FC<CardTabsProps> = (props?: CardTabsProps) => {
         // 边框全关时面板是独立圆角框，指示条内缩成标签下划线才不会压住圆角。
         inkInset = (tabBorder || contentBorder) ? 0 : 12,
         size = 'middle',
-        presetStyle = 'padding-md',
+        presetStyle = false,
     } = props ?? {};
 
     const { token } = theme.useToken();
@@ -138,7 +138,7 @@ export const CardTabs: React.FC<CardTabsProps> = (props?: CardTabsProps) => {
 
     // 面板内边距通过 Tabs 的 classNames.content 语义插槽挂载，不再依赖 antd 内部 DOM 层级
     //（v6 起 -tabpane 层被移除，面板元素本身就是 -content）。
-    const paneClassName = presetStyle ? `${clazzPrefix}-pane-${presetStyle}` : undefined;
+    const paneClassName = (presetStyle === false) ? `${clazzPrefix}-pane-preset-false` : (presetStyle ? `${clazzPrefix}-pane-${presetStyle}` : undefined);
 
     // 用户传入的 classNames 可能是函数形态 ({ props }) => 对象，需先解析再合并 content，
     // 避免函数分支被丢弃；hashId 一并挂到面板上，确保 cssinjs 生成的选择器能匹配。
@@ -188,7 +188,7 @@ export const CardTabs: React.FC<CardTabsProps> = (props?: CardTabsProps) => {
     const restTabsProps = !props ? {} : omit(props, ['className', 'classNames', 'clazzPrefix', 'containerClazz', 'containerStyle', 'tabBorder', 'tabPlacement', 'contentBorder', 'inkBar', 'inkInset', 'presetStyle', 'type', 'size']);
 
     return (
-        <div className={classnames(clazzPrefix, fieldStyle.hashId, `${clazzPrefix}-${size}`, `${clazzPrefix}-${tabPlacement}`, (!presetStyle ? undefined : `${clazzPrefix}-${presetStyle}`), props?.containerClazz)} style={props?.containerStyle}>
+        <div className={classnames(clazzPrefix, fieldStyle.hashId, `${clazzPrefix}-${size}`, `${clazzPrefix}-${tabPlacement}`, (presetStyle === false ? `${clazzPrefix}-preset-false` : (presetStyle ? `${clazzPrefix}-${presetStyle}` : undefined)), props?.containerClazz)} style={props?.containerStyle}>
             <Tabs
                 className={classnames(props?.className, `${clazzPrefix}-tab-border${tabBorder ? '' : '-off'}`, (!contentBorder ? undefined : `${clazzPrefix}-content-border`), (!inkBar ? undefined : `${clazzPrefix}-ink-bar`))}
                 classNames={tabsClassNames}

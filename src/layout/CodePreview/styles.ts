@@ -40,7 +40,7 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
                 color: token.colorText,
             },
 
-            [`&${token.componentCls}-padding-0 pre code`]: {
+            [`&${token.componentCls}-preset-false pre code`]: {
                 padding: 0,
             },
 

@@ -68,7 +68,7 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
                 display: 'none',
             },
 
-            [`&${token.componentCls}-padding-0 ${token.componentCls}-tab`]: {
+            [`&${token.componentCls}-preset-false ${token.componentCls}-tab`]: {
                 padding: 0,
             },
 

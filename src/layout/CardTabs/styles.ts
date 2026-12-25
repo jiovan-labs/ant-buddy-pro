@@ -150,7 +150,7 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
             // 面板内边距必须带上完整层级：antd v6 对左右布局额外给面板加了 padding，
             // 层级不足会被它覆盖（表现为标签与内容之间多出一段间距）。
             [`> ${token.antCls}-tabs > ${token.antCls}-tabs-body-holder > ${token.antCls}-tabs-body > ${token.antCls}-tabs-content`]: {
-                [`&${token.componentCls}-pane-padding-0`]: {
+                [`&${token.componentCls}-pane-preset-false`]: {
                     padding: 0,
                 },
 

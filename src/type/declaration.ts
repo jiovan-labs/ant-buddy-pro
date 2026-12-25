@@ -36,7 +36,7 @@ export type LabelValueType = 'label' | 'value';
 
 export type LabelMixinType = LabelValueType | 'code';
 
-export type PaddingSpaceType = WithFalse<'padding-0' | 'padding-xxs' | 'padding-xs' | 'padding-sm' | 'padding-md' | 'padding-lg'>;
+export type PaddingSpaceType = WithFalse<'padding-xxs' | 'padding-xs' | 'padding-sm' | 'padding-md' | 'padding-lg'>;
 
 export type ReadonlyTabsType = Exclude<TabsType, 'editable-card'>;
 

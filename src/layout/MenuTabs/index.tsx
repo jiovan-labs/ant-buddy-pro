@@ -23,7 +23,7 @@ import { type MenuInfo, type MenuMode } from '@rc-component/menu/es/interface';
 import { omit } from '@rc-component/util';
 import { useEventListener } from 'ahooks';
 import classnames from 'classnames';
-import { type WithFalse, type PaddingSpaceType } from '@/type/declaration';
+import { type PaddingSpaceType } from '@/type/declaration';
 import { useFieldStyle } from './styles';
 
 
@@ -227,7 +227,7 @@ export type MenuTabsProps = {
      * @description.zh-TW 預設樣式
      * @default 'padding-md'
      */
-    presetStyle?: WithFalse<PaddingSpaceType>;
+    presetStyle?: PaddingSpaceType;
 };
 
 
@@ -315,7 +315,7 @@ export const MenuTabs: React.FC<MenuTabsProps> = (props?: MenuTabsProps) => {
     return (
         <div
             ref={fieldRef}
-            className={classnames(clazzPrefix, fieldStyle.hashId, (!presetStyle ? undefined : `${clazzPrefix}-${presetStyle}`), props?.containerClazz)}
+            className={classnames(clazzPrefix, fieldStyle.hashId, (presetStyle === false ? `${clazzPrefix}-preset-false` : (presetStyle ? `${clazzPrefix}-${presetStyle}` : undefined)), props?.containerClazz)}
             style={props?.containerStyle}
         >
             <div

@@ -458,7 +458,7 @@ export const LocaleTextarea: React.FC<LocaleTextareaProps> = (props?: LocaleText
                 size={props?.tabsProps?.size ?? 'small'}
                 tabBorder={props?.tabsProps?.tabBorder ?? false}
                 contentBorder={props?.tabsProps?.contentBorder ?? false}
-                presetStyle={props?.tabsProps?.presetStyle ?? 'padding-0'}
+                presetStyle={props?.tabsProps?.presetStyle ?? false}
                 {...omitTabsProps}
             />
         </div>

@@ -27,7 +27,7 @@ export default () => {
     const [tabBorder, setTabBorder] = React.useState<boolean>(true);
     const [contentBorder, setContentBorder] = React.useState<boolean>(true);
     const [inkBar, setInkBar] = React.useState<boolean>(true);
-    const [presetStyle, setPresetStyle] = React.useState<PaddingSpaceType | false>('padding-md');
+    const [presetStyle, setPresetStyle] = React.useState<PaddingSpaceType>('padding-md');
 
     // noinspection DuplicatedCode
     return (
@@ -94,13 +94,12 @@ export default () => {
                         allowClear: true,
                         value: presetStyle,
                         options: [
-                            { label: 'padding-0', value: 'padding-0' },
                             { label: 'padding-xxs', value: 'padding-xxs' },
                             { label: 'padding-xs', value: 'padding-xs' },
                             { label: 'padding-sm', value: 'padding-sm' },
                             { label: 'padding-md', value: 'padding-md' },
                             { label: 'padding-lg', value: 'padding-lg' },
-                            { label: 'False', value: undefined },
+                            { label: 'False', value: false as any },
                         ],
                         onChange: (value) => {
                             setPresetStyle(value);

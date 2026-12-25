@@ -31,7 +31,7 @@ import { CardTabs } from '@jiovan-labs/ant-buddy-pro';
 | inkBar         | Whether to display the ink bar          | `boolean`                                                                                               | `true`            |
 | inkInset    | The inset of both ends of the ink bar   | `number`                                                                                                | `12`              |
 | size           | The size of the tabs                    | `'small' \| 'middle' \| 'large' \| 'extra-small'`                                                       | `'middle'`        |
-| presetStyle    | The preset style of the component       | `'padding-0' \| 'padding-xxs' \| 'padding-xs' \| 'padding-sm' \| 'padding-md' \| 'padding-lg' \| false` |
+| presetStyle    | The preset style of the component       | `'padding-xxs' \| 'padding-xs' \| 'padding-sm' \| 'padding-md' \| 'padding-lg' \| false`               | `false`           |
 
 > Note: `inkInset` defaults to `0` when `tabBorder` or `contentBorder` is enabled (the ink bar acts as the seam), and to `12` when both are disabled. When `tabBorder` is enabled the component also reserves one `lineWidth` (1px) for the tab border, so the ink bar never covers the border ends. The inset is capped at 20% of the tab length, so vertical placements (`start`, `end`) keep a short indicator instead of collapsing into a point.
 

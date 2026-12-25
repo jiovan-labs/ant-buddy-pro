@@ -801,6 +801,7 @@ export const CronInput: React.ForwardRefExoticComponent<CronInputProps & React.R
                         items={tabItems}
                         defaultActiveKey={props?.tabsProps?.defaultActiveKey ?? 'minute'}
                         size={props?.tabsProps?.size ?? 'extra-small'}
+                        presetStyle='padding-sm'
                         tabBarExtraContent={(
                             <>
                                 {props?.tabsProps?.tabBarExtraContent}

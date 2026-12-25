@@ -20,7 +20,7 @@ import { Typography } from 'antd';
 import { type TitleProps } from 'antd/es/typography/Title';
 import { type TextProps } from 'antd/es/typography/Text';
 import classnames from 'classnames';
-import { type WithFalse, type PaddingSpaceType } from '@/type/declaration';
+import { type PaddingSpaceType } from '@/type/declaration';
 import { useFieldStyle } from './styles';
 
 
@@ -152,7 +152,7 @@ export type CodePreviewProps = React.PropsWithChildren<{
      * @description.zh-TW 預設樣式
      * @default 'padding-md'
      */
-    presetStyle?: WithFalse<PaddingSpaceType>;
+    presetStyle?: PaddingSpaceType;
 }>;
 
 
@@ -174,7 +174,7 @@ export const CodePreview: React.FC<CodePreviewProps> = (props?: CodePreviewProps
 
     return (
         <div
-            className={classnames(clazzPrefix, fieldStyle.hashId, (!boundBorder ? undefined : `${clazzPrefix}-bound-border`), (!props?.boundShadow ? undefined : `${clazzPrefix}-bound-shadow`), (!presetStyle ? undefined : `${clazzPrefix}-${presetStyle}`), props?.containerClazz)}
+            className={classnames(clazzPrefix, fieldStyle.hashId, (!boundBorder ? undefined : `${clazzPrefix}-bound-border`), (!props?.boundShadow ? undefined : `${clazzPrefix}-bound-shadow`), (presetStyle === false ? `${clazzPrefix}-preset-false` : (presetStyle ? `${clazzPrefix}-${presetStyle}` : undefined)), props?.containerClazz)}
             style={props?.containerStyle}
         >
             <pre className={classnames(`${clazzPrefix}-pre`, props?.preClazz)} style={props?.preStyle}>
