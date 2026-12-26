@@ -18,8 +18,8 @@
 import React from 'react';
 import { Divider } from 'antd';
 import { ProForm, ProFormRadio, ProFormSelect, ProFormSwitch } from '@ant-design/pro-components';
-import { CardTabs, type PaddingSpaceType } from '@jiovan-labs/ant-buddy-pro';
-import { type TabPlacement } from '@jiovan-labs/ant-buddy-pro/layout/CardTabs';
+import { CardTabs } from '@jiovan-labs/ant-buddy-pro';
+import { type PanePresetStyle, type TabPlacement } from '@jiovan-labs/ant-buddy-pro/layout/CardTabs';
 
 
 export default () => {
@@ -27,7 +27,7 @@ export default () => {
     const [tabBorder, setTabBorder] = React.useState<boolean>(true);
     const [contentBorder, setContentBorder] = React.useState<boolean>(true);
     const [inkBar, setInkBar] = React.useState<boolean>(true);
-    const [presetStyle, setPresetStyle] = React.useState<PaddingSpaceType>('padding-md');
+    const [presetStyle, setPresetStyle] = React.useState<PanePresetStyle>('padding-md');
 
     // noinspection DuplicatedCode
     return (
@@ -99,6 +99,16 @@ export default () => {
                             { label: 'padding-sm', value: 'padding-sm' },
                             { label: 'padding-md', value: 'padding-md' },
                             { label: 'padding-lg', value: 'padding-lg' },
+                            { label: 'padding-x-xxs', value: 'padding-x-xxs' },
+                            { label: 'padding-x-xs', value: 'padding-x-xs' },
+                            { label: 'padding-x-sm', value: 'padding-x-sm' },
+                            { label: 'padding-x-md', value: 'padding-x-md' },
+                            { label: 'padding-x-lg', value: 'padding-x-lg' },
+                            { label: 'padding-y-xxs', value: 'padding-y-xxs' },
+                            { label: 'padding-y-xs', value: 'padding-y-xs' },
+                            { label: 'padding-y-sm', value: 'padding-y-sm' },
+                            { label: 'padding-y-md', value: 'padding-y-md' },
+                            { label: 'padding-y-lg', value: 'padding-y-lg' },
                             { label: 'False', value: false as any },
                         ],
                         onChange: (value) => {

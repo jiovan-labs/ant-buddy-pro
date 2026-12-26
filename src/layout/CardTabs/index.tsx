@@ -26,9 +26,8 @@ import { useFieldStyle } from './styles';
 
 
 export type TabPlacement = RcTabPlacement | 'top-end' | 'bottom-end';
-
-
 export type TabsSizeType = SizeType | 'extra-small';
+export type PanePresetStyle = PaddingSpaceType | 'padding-x-xxs' | 'padding-x-xs' | 'padding-x-sm' | 'padding-x-md' | 'padding-x-lg' | 'padding-y-xxs' | 'padding-y-xs' | 'padding-y-sm' | 'padding-y-md' | 'padding-y-lg';
 
 
 export type CardTabsProps = Omit<TabsProps, 'size' | 'tabPlacement'> & {
@@ -108,7 +107,7 @@ export type CardTabsProps = Omit<TabsProps, 'size' | 'tabPlacement'> & {
      * @description.zh-TW 預設樣式
      * @default false
      */
-    presetStyle?: PaddingSpaceType;
+    presetStyle?: PanePresetStyle;
 };
 
 

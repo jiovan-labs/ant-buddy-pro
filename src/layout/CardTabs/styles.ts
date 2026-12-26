@@ -173,6 +173,46 @@ const buildFieldStyle: GenerateStyle<ExtraProAliasToken> = (token) => {
                 [`&${token.componentCls}-pane-padding-lg`]: {
                     padding: `${token.paddingLG}px ${token.paddingLG}px`,
                 },
+
+                [`&${token.componentCls}-pane-padding-x-xxs`]: {
+                    padding: `0 ${token.paddingXXS}px`,
+                },
+
+                [`&${token.componentCls}-pane-padding-x-xs`]: {
+                    padding: `0 ${token.paddingXS}px`,
+                },
+
+                [`&${token.componentCls}-pane-padding-x-sm`]: {
+                    padding: `0 ${token.paddingSM}px`,
+                },
+
+                [`&${token.componentCls}-pane-padding-x-md`]: {
+                    padding: `0 ${token.paddingMD}px`,
+                },
+
+                [`&${token.componentCls}-pane-padding-x-lg`]: {
+                    padding: `0 ${token.paddingLG}px`,
+                },
+
+                [`&${token.componentCls}-pane-padding-y-xxs`]: {
+                    padding: `${token.paddingXXS}px 0`,
+                },
+
+                [`&${token.componentCls}-pane-padding-y-xs`]: {
+                    padding: `${token.paddingXS}px 0`,
+                },
+
+                [`&${token.componentCls}-pane-padding-y-sm`]: {
+                    padding: `${token.paddingSM}px 0`,
+                },
+
+                [`&${token.componentCls}-pane-padding-y-md`]: {
+                    padding: `${token.paddingMD}px 0`,
+                },
+
+                [`&${token.componentCls}-pane-padding-y-lg`]: {
+                    padding: `${token.paddingLG}px 0`,
+                },
             },
         }
     };
